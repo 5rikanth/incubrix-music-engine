@@ -1,0 +1,65 @@
+{
+ "style": "corporate",
+ "requested_s": 7.3,
+ "delivered_s": 7.3,
+ "length_err_s": 0.0,
+ "lufs": -16.0,
+ "true_peak_dbtp": -1.22,
+ "stem_sum_residual_db": -148.9,
+ "gains": {
+  "harmony": 0.9865,
+  "bass": 1.1274,
+  "melody": 0.8455,
+  "drums": 0.8455
+ },
+ "bpm": 98.63,
+ "bars": 3,
+ "sections": [
+  {
+   "start_s": 0.0,
+   "energy": 0
+  },
+  {
+   "start_s": 2.433,
+   "energy": 1
+  },
+  {
+   "start_s": 4.867,
+   "energy": 2
+  }
+ ],
+ "plan": {
+  "bpm": 98.63,
+  "bars": 3,
+  "key_midi": 55,
+  "mode": "major",
+  "sections": [
+   {
+    "start_s": 0.0,
+    "energy": 0
+   },
+   {
+    "start_s": 2.433,
+    "energy": 1
+   },
+   {
+    "start_s": 4.867,
+    "energy": 2
+   }
+  ],
+  "beat_times": [
+   0.0,
+   0.6083,
+   1.2167,
+   1.825,
+   2.4333,
+   3.0417,
+   3.65,
+   4.2583,
+   4.8667,
+   5.475,
+   6.0833,
+   6.6917
+  ]
+ }
+}
