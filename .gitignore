@@ -7,3 +7,4 @@ prototype/listen/
 data/
 results/
 .pytest_cache/
+dump.rdb

@@ -1,0 +1,27 @@
+# Production overlay for the public demo server:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# Adds Caddy (HTTPS on 80/443) in front of the API and MinIO; API and MinIO are not exposed directly.
+services:
+  api:
+    ports: !reset []
+    restart: always
+  worker:
+    restart: always
+  minio:
+    ports: !reset []
+    restart: always
+  redis:
+    restart: always
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      SITE: ${SITE}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [api, minio]
+    restart: always
+
+volumes:
+  caddy-data:

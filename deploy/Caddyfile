@@ -1,0 +1,11 @@
+# Public entry point. {$SITE} is the hostname (e.g. 20-1-2-3.sslip.io) -> automatic HTTPS (Let's Encrypt).
+{$SITE} {
+	encode gzip
+	# signed download links: path-style S3 URLs /<bucket>/<key>?X-Amz-... go to MinIO (Host header kept, so signatures match)
+	handle /music-outputs/* {
+		reverse_proxy minio:9000
+	}
+	handle {
+		reverse_proxy api:8000
+	}
+}
