@@ -44,7 +44,9 @@ RIGHTS = [
      "url": "https://github.com/craffel/pretty-midi/blob/main/LICENSE.txt"},
     {"component": "pyloudnorm", "role": "ITU-R BS.1770 loudness meter", "licence": "MIT",
      "url": "https://github.com/csteinmetz1/pyloudnorm/blob/master/LICENSE"},
-    {"component": "FFmpeg", "role": "MP3 encoding and narration decoding (LGPL build)", "licence": "LGPL-2.1+",
+    {"component": "FFmpeg (Debian package) with LAME",
+     "role": "MP3 encoding and narration decoding, run as a separate command-line program (not linked)",
+     "licence": "GPL-2.0+ build of FFmpeg; LAME is LGPL-2.0; neither licence applies to the audio it produces",
      "url": "https://ffmpeg.org/legal.html"},
 ]
 PLANNER_TERMS = {

@@ -108,7 +108,10 @@ def choose_grid(plan: MusicPlan, style: Style) -> Grid:
 
 
 def snap_sections(plan: MusicPlan, grid: Grid) -> None:
-    """Snap each section start to the nearest beat (or bar, when within 0.5 s), in place."""
+    """Snap each section start to the nearest beat, or to the nearest bar when that is within 0.25 s, in place.
+
+    The brief allows 0.5 s; snapping to a bar only when it is much closer keeps a margin, and the beat snap is
+    at most half a beat away (0.5 s at the slowest style tempo, 60 BPM)."""
     for s in plan.sections:
         req = s.start_s if s.requested_start_s is None else s.requested_start_s
         s.requested_start_s = req
@@ -117,7 +120,7 @@ def snap_sections(plan: MusicPlan, grid: Grid) -> None:
             continue
         beat_snap = round(req / grid.beat_s) * grid.beat_s
         bar_snap = round(req / grid.bar_s) * grid.bar_s
-        s.start_s = round(bar_snap if abs(bar_snap - req) <= 0.5 else beat_snap, 6)
+        s.start_s = round(bar_snap if abs(bar_snap - req) <= 0.25 else beat_snap, 6)
     plan.sections.sort(key=lambda s: s.start_s)
 
 

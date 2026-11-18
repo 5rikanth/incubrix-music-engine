@@ -1,0 +1,56 @@
+{
+ "job_id": "1e1be9d3735c4bf998f69b00c04e520d",
+ "kind": "music",
+ "status": "succeeded",
+ "progress": 100,
+ "stage": "done",
+ "created_at": "2026-11-18T10:57:51.811+00:00",
+ "started_at": "2026-11-18T10:58:57.679+00:00",
+ "finished_at": "2026-11-18T10:59:01.908+00:00",
+ "attempts": 1,
+ "warnings": [
+  {
+   "code": "PROMPT_CONTRADICTORY",
+   "message": "The prompt asks for both calm and aggressive qualities. Interpreted as restrained intensity: a dark, steady pulse at moderate energy that never fully explodes."
+  }
+ ],
+ "result": {
+  "files": {
+   "stems/harmony.wav": "http://localhost:8011/files/jobs/1e1be9d3735c4bf998f69b00c04e520d/stems/harmony.wav",
+   "stems/bass.wav": "http://localhost:8011/files/jobs/1e1be9d3735c4bf998f69b00c04e520d/stems/bass.wav",
+   "stems/melody.wav": "http://localhost:8011/files/jobs/1e1be9d3735c4bf998f69b00c04e520d/stems/melody.wav",
+   "stems/drums.wav": "http://localhost:8011/files/jobs/1e1be9d3735c4bf998f69b00c04e520d/stems/drums.wav",
+   "mix.wav": "http://localhost:8011/files/jobs/1e1be9d3735c4bf998f69b00c04e520d/mix.wav",
+   "mix.mp3": "http://localhost:8011/files/jobs/1e1be9d3735c4bf998f69b00c04e520d/mix.mp3",
+   "music_manifest.json": "http://localhost:8011/files/jobs/1e1be9d3735c4bf998f69b00c04e520d/music_manifest.json",
+   "composition.mid": "http://localhost:8011/files/jobs/1e1be9d3735c4bf998f69b00c04e520d/composition.mid"
+  },
+  "manifest_url": "http://localhost:8011/files/jobs/1e1be9d3735c4bf998f69b00c04e520d/music_manifest.json",
+  "stems": [
+   "bass",
+   "drums",
+   "harmony",
+   "melody"
+  ],
+  "summary": {
+   "style": "tense",
+   "tempo_bpm": 96.0,
+   "key": "E minor",
+   "measured": {
+    "duration_s": 30.0,
+    "lufs": -16.0,
+    "true_peak_dbtp": -1.15,
+    "stem_sum_residual_db": -128.9
+   },
+   "timings_s": {
+    "plan_s": 0.001,
+    "compose_s": 0.001,
+    "render_s": 1.782,
+    "master_s": 1.732,
+    "total_s": 4.209
+   },
+   "cost_usd": 0.0
+  }
+ },
+ "error": null
+}

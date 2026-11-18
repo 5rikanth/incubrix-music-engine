@@ -1,0 +1,60 @@
+{
+ "job_id": "cae48800e83c4ff0b23beb75c1b81b25",
+ "kind": "music",
+ "status": "succeeded",
+ "progress": 100,
+ "stage": "done",
+ "created_at": "2026-11-18T10:57:51.866+00:00",
+ "started_at": "2026-11-18T10:59:05.737+00:00",
+ "finished_at": "2026-11-18T10:59:09.220+00:00",
+ "attempts": 1,
+ "warnings": [
+  {
+   "code": "SECTIONS_TOO_CLOSE",
+   "message": "Sections at 5s and 5.8s are less than 1.5s apart; merged into one section using the later mood ('peak')."
+  },
+  {
+   "code": "SECTION_AFTER_END",
+   "message": "Section 'outro' at 40s starts after the track ends (20s) and was ignored."
+  }
+ ],
+ "result": {
+  "files": {
+   "stems/harmony.wav": "http://localhost:8011/files/jobs/cae48800e83c4ff0b23beb75c1b81b25/stems/harmony.wav",
+   "stems/bass.wav": "http://localhost:8011/files/jobs/cae48800e83c4ff0b23beb75c1b81b25/stems/bass.wav",
+   "stems/melody.wav": "http://localhost:8011/files/jobs/cae48800e83c4ff0b23beb75c1b81b25/stems/melody.wav",
+   "stems/drums.wav": "http://localhost:8011/files/jobs/cae48800e83c4ff0b23beb75c1b81b25/stems/drums.wav",
+   "mix.wav": "http://localhost:8011/files/jobs/cae48800e83c4ff0b23beb75c1b81b25/mix.wav",
+   "mix.mp3": "http://localhost:8011/files/jobs/cae48800e83c4ff0b23beb75c1b81b25/mix.mp3",
+   "music_manifest.json": "http://localhost:8011/files/jobs/cae48800e83c4ff0b23beb75c1b81b25/music_manifest.json",
+   "composition.mid": "http://localhost:8011/files/jobs/cae48800e83c4ff0b23beb75c1b81b25/composition.mid"
+  },
+  "manifest_url": "http://localhost:8011/files/jobs/cae48800e83c4ff0b23beb75c1b81b25/music_manifest.json",
+  "stems": [
+   "bass",
+   "drums",
+   "harmony",
+   "melody"
+  ],
+  "summary": {
+   "style": "corporate",
+   "tempo_bpm": 96.0,
+   "key": "G major",
+   "measured": {
+    "duration_s": 20.0,
+    "lufs": -16.0,
+    "true_peak_dbtp": -1.17,
+    "stem_sum_residual_db": -128.3
+   },
+   "timings_s": {
+    "plan_s": 0.001,
+    "compose_s": 0.001,
+    "render_s": 0.782,
+    "master_s": 2.178,
+    "total_s": 3.467
+   },
+   "cost_usd": 0.0
+  }
+ },
+ "error": null
+}

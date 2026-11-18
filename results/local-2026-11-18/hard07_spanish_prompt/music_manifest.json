@@ -1,0 +1,299 @@
+{
+ "schema_version": "1.0",
+ "job_id": "1f16d395d7604960944d76a6ce78c3c3",
+ "created_at": "2026-11-18T10:59:19.074469+00:00",
+ "engine": {
+  "name": "incubrix-music-engine",
+  "version": "0.3.0",
+  "approach": "symbolic (MIDI) composition rendered per instrument"
+ },
+ "ai_generated": true,
+ "label": "AI-generated music (algorithmic composition)",
+ "request": {
+  "prompt": "m\u00fasica \u00e9pica para un tr\u00e1iler de aventura",
+  "duration_s": 30.0,
+  "loopable": false,
+  "seed": 19,
+  "output": {
+   "sample_rate": 48000,
+   "target_lufs": -16.0,
+   "formats": [
+    "wav",
+    "mp3"
+   ]
+  }
+ },
+ "seed": 19,
+ "plan": {
+  "style": "epic",
+  "style_description": "trailer-style, heroic brass, big drums",
+  "language": "es/pt",
+  "planner": {
+   "provider": "rules",
+   "model": "rules-v1",
+   "hints": {}
+  }
+ },
+ "music": {
+  "tempo_bpm": 104.0,
+  "time_signature": "4/4",
+  "key": "A minor",
+  "scale": "minor",
+  "bar_duration_s": 2.307692,
+  "beat_duration_s": 0.576923,
+  "end_mode": "exact",
+  "final_hit_s": 27.6923,
+  "loopable": false,
+  "beat_times_s": [
+   0.0,
+   0.5769,
+   1.1538,
+   1.7308,
+   2.3077,
+   2.8846,
+   3.4615,
+   4.0385,
+   4.6154,
+   5.1923,
+   5.7692,
+   6.3462,
+   6.9231,
+   7.5,
+   8.0769,
+   8.6538,
+   9.2308,
+   9.8077,
+   10.3846,
+   10.9615,
+   11.5385,
+   12.1154,
+   12.6923,
+   13.2692,
+   13.8462,
+   14.4231,
+   15.0,
+   15.5769,
+   16.1538,
+   16.7308,
+   17.3077,
+   17.8846,
+   18.4615,
+   19.0385,
+   19.6154,
+   20.1923,
+   20.7692,
+   21.3462,
+   21.9231,
+   22.5,
+   23.0769,
+   23.6538,
+   24.2308,
+   24.8077,
+   25.3846,
+   25.9615,
+   26.5385,
+   27.1154,
+   27.6923,
+   28.2692,
+   28.8462,
+   29.4231,
+   30.0
+  ],
+  "bar_times_s": [
+   0.0,
+   2.3077,
+   4.6154,
+   6.9231,
+   9.2308,
+   11.5385,
+   13.8462,
+   16.1538,
+   18.4615,
+   20.7692,
+   23.0769,
+   25.3846,
+   27.6923,
+   30.0
+  ]
+ },
+ "sections": [
+  {
+   "mood": "intro",
+   "energy": 0,
+   "requested_start_s": 0.0,
+   "start_s": 0.0,
+   "snap_error_s": 0.0,
+   "on_beat": true,
+   "active_stems": [
+    "harmony",
+    "bass",
+    "melody",
+    "drums"
+   ]
+  },
+  {
+   "mood": "main",
+   "energy": 1,
+   "requested_start_s": 6.0,
+   "start_s": 5.7692,
+   "snap_error_s": 0.2308,
+   "on_beat": true,
+   "active_stems": [
+    "harmony",
+    "bass",
+    "melody",
+    "drums"
+   ]
+  },
+  {
+   "mood": "lift",
+   "energy": 2,
+   "requested_start_s": 16.5,
+   "start_s": 16.7308,
+   "snap_error_s": 0.2308,
+   "on_beat": true,
+   "active_stems": [
+    "harmony",
+    "bass",
+    "melody",
+    "drums"
+   ]
+  }
+ ],
+ "stems": [
+  {
+   "name": "harmony",
+   "file": "stems/harmony.wav",
+   "gain": 0.3616695817933807,
+   "gain_db": -8.834,
+   "instrument": "String Ensemble 1",
+   "gm_program": 48,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "bass",
+   "file": "stems/bass.wav",
+   "gain": 0.41288689704511283,
+   "gain_db": -7.683,
+   "instrument": "Contrabass",
+   "gm_program": 43,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "melody",
+   "file": "stems/melody.wav",
+   "gain": 0.4133366649066691,
+   "gain_db": -7.674,
+   "instrument": "Brass Section",
+   "gm_program": 61,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "drums",
+   "file": "stems/drums.wav",
+   "gain": 0.5166708311334,
+   "gain_db": -5.736,
+   "instrument": "drum kit (GM channel 10)",
+   "gm_program": null,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  }
+ ],
+ "mix": {
+  "file": "mix.wav",
+  "formula": "mix = sum(gain_i * stem_i) over all stems, sample by sample",
+  "sample_rate": 48000,
+  "target_lufs": -16.0,
+  "true_peak_ceiling_dbtp": -1.0
+ },
+ "measured": {
+  "duration_s": 30.0,
+  "length_error_s": 0.0,
+  "stem_lengths_ok": true,
+  "lufs": -16.0,
+  "true_peak_dbtp": -1.17,
+  "stem_sum_residual_db": -128.1,
+  "bleed_estimate": {
+   "harmony": 0.0268,
+   "bass": 0.0268,
+   "melody": 0.0113,
+   "drums": 0.0061
+  },
+  "click_score_at_sections": 1.123,
+  "click_score_at_loop_point": null
+ },
+ "ducking": null,
+ "warnings": [
+  {
+   "code": "PROMPT_LANGUAGE_PARTIAL",
+   "message": "Prompt looks like 'es/pt'. Understood keywords: ['\u00e9pica']; unrecognised words were ignored."
+  }
+ ],
+ "timings_s": {
+  "plan_s": 0.001,
+  "compose_s": 0.001,
+  "render_s": 1.37,
+  "master_s": 1.667,
+  "total_s": 3.715
+ },
+ "cost": {
+  "usd": 0.0,
+  "compute_usd": 0.0,
+  "planner_usd": 0.0,
+  "model": "compute_cost_per_hour_usd x job time + planner call"
+ },
+ "rights": {
+  "output_licence": "Original composition generated for the customer; free for commercial use. No samples, loops or recordings of existing music are used.",
+  "components": [
+   {
+    "component": "Composition engine (this repository)",
+    "role": "writes all notes from seeded random motifs over generic chord progressions",
+    "licence": "candidate's own code",
+    "url": ""
+   },
+   {
+    "component": "FluidR3_GM soundfont",
+    "role": "instrument sounds",
+    "licence": "MIT",
+    "url": "https://github.com/FluidSynth/fluidsynth/wiki/SoundFont"
+   },
+   {
+    "component": "FluidSynth",
+    "role": "software synthesiser (dynamically linked library)",
+    "licence": "LGPL-2.1",
+    "url": "https://github.com/FluidSynth/fluidsynth/blob/master/LICENSE"
+   },
+   {
+    "component": "pretty_midi",
+    "role": "MIDI handling",
+    "licence": "MIT",
+    "url": "https://github.com/craffel/pretty-midi/blob/main/LICENSE.txt"
+   },
+   {
+    "component": "pyloudnorm",
+    "role": "ITU-R BS.1770 loudness meter",
+    "licence": "MIT",
+    "url": "https://github.com/csteinmetz1/pyloudnorm/blob/master/LICENSE"
+   },
+   {
+    "component": "FFmpeg (Debian package) with LAME",
+    "role": "MP3 encoding and narration decoding, run as a separate command-line program (not linked)",
+    "licence": "GPL-2.0+ build of FFmpeg; LAME is LGPL-2.0; neither licence applies to the audio it produces",
+    "url": "https://ffmpeg.org/legal.html"
+   }
+  ]
+ },
+ "files": {
+  "stems/harmony.wav": "jobs/1f16d395d7604960944d76a6ce78c3c3/stems/harmony.wav",
+  "stems/bass.wav": "jobs/1f16d395d7604960944d76a6ce78c3c3/stems/bass.wav",
+  "stems/melody.wav": "jobs/1f16d395d7604960944d76a6ce78c3c3/stems/melody.wav",
+  "stems/drums.wav": "jobs/1f16d395d7604960944d76a6ce78c3c3/stems/drums.wav",
+  "mix.wav": "jobs/1f16d395d7604960944d76a6ce78c3c3/mix.wav",
+  "mix.mp3": "jobs/1f16d395d7604960944d76a6ce78c3c3/mix.mp3",
+  "music_manifest.json": "jobs/1f16d395d7604960944d76a6ce78c3c3/music_manifest.json",
+  "composition.mid": "jobs/1f16d395d7604960944d76a6ce78c3c3/composition.mid"
+ }
+}

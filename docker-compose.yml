@@ -30,7 +30,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: redis:7-alpine
+    image: ${REDIS_IMAGE:-redis:7-alpine}   # separate server process; see SOURCES.md for licence notes
     command: ["redis-server", "--appendonly", "yes"]
     volumes: [redis-data:/data]
     healthcheck:

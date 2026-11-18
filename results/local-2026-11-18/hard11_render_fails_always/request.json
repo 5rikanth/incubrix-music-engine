@@ -1,0 +1,8 @@
+{
+ "prompt": "corporate product video",
+ "duration_s": 15,
+ "seed": 23,
+ "_headers": {
+  "X-Fault-Inject": "render_fatal"
+ }
+}

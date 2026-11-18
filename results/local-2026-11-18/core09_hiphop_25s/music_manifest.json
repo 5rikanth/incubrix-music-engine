@@ -1,0 +1,268 @@
+{
+ "schema_version": "1.0",
+ "job_id": "d1f2e5e12b744dcfae07656682431258",
+ "created_at": "2026-11-18T10:58:23.555457+00:00",
+ "engine": {
+  "name": "incubrix-music-engine",
+  "version": "0.3.0",
+  "approach": "symbolic (MIDI) composition rendered per instrument"
+ },
+ "ai_generated": true,
+ "label": "AI-generated music (algorithmic composition)",
+ "request": {
+  "prompt": "modern trap beat with 808 bass for a sneaker ad",
+  "duration_s": 25.0,
+  "loopable": false,
+  "seed": 9,
+  "output": {
+   "sample_rate": 48000,
+   "target_lufs": -16.0,
+   "formats": [
+    "wav",
+    "mp3"
+   ]
+  }
+ },
+ "seed": 9,
+ "plan": {
+  "style": "hiphop",
+  "style_description": "modern hip hop / trap beat, 808 bass, crisp hats",
+  "language": "en",
+  "planner": {
+   "provider": "rules",
+   "model": "rules-v1",
+   "hints": {}
+  }
+ },
+ "music": {
+  "tempo_bpm": 76.8,
+  "time_signature": "4/4",
+  "key": "C# minor",
+  "scale": "minor",
+  "bar_duration_s": 3.125,
+  "beat_duration_s": 0.78125,
+  "end_mode": "exact",
+  "final_hit_s": 21.875,
+  "loopable": false,
+  "beat_times_s": [
+   0.0,
+   0.7812,
+   1.5625,
+   2.3438,
+   3.125,
+   3.9062,
+   4.6875,
+   5.4688,
+   6.25,
+   7.0312,
+   7.8125,
+   8.5938,
+   9.375,
+   10.1562,
+   10.9375,
+   11.7188,
+   12.5,
+   13.2812,
+   14.0625,
+   14.8438,
+   15.625,
+   16.4062,
+   17.1875,
+   17.9688,
+   18.75,
+   19.5312,
+   20.3125,
+   21.0938,
+   21.875,
+   22.6562,
+   23.4375,
+   24.2188,
+   25.0
+  ],
+  "bar_times_s": [
+   0.0,
+   3.125,
+   6.25,
+   9.375,
+   12.5,
+   15.625,
+   18.75,
+   21.875,
+   25.0
+  ]
+ },
+ "sections": [
+  {
+   "mood": "intro",
+   "energy": 0,
+   "requested_start_s": 0.0,
+   "start_s": 0.0,
+   "snap_error_s": 0.0,
+   "on_beat": true,
+   "active_stems": [
+    "harmony",
+    "bass",
+    "drums"
+   ]
+  },
+  {
+   "mood": "main",
+   "energy": 1,
+   "requested_start_s": 5.0,
+   "start_s": 4.6875,
+   "snap_error_s": 0.3125,
+   "on_beat": true,
+   "active_stems": [
+    "harmony",
+    "bass",
+    "melody",
+    "drums"
+   ]
+  },
+  {
+   "mood": "lift",
+   "energy": 2,
+   "requested_start_s": 13.750000000000002,
+   "start_s": 14.0625,
+   "snap_error_s": 0.3125,
+   "on_beat": true,
+   "active_stems": [
+    "harmony",
+    "bass",
+    "melody",
+    "drums"
+   ]
+  }
+ ],
+ "stems": [
+  {
+   "name": "harmony",
+   "file": "stems/harmony.wav",
+   "gain": 0.20351079009702402,
+   "gain_db": -13.828,
+   "instrument": "Pad 3 (polysynth)",
+   "gm_program": 90,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "bass",
+   "file": "stems/bass.wav",
+   "gain": 0.33301765652249066,
+   "gain_db": -9.551,
+   "instrument": "Synth Bass 2",
+   "gm_program": 39,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "melody",
+   "file": "stems/melody.wav",
+   "gain": 0.203510790097045,
+   "gain_db": -13.828,
+   "instrument": "Music Box",
+   "gm_program": 10,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "drums",
+   "file": "stems/drums.wav",
+   "gain": 0.37001961835819297,
+   "gain_db": -8.636,
+   "instrument": "drum kit (GM channel 10)",
+   "gm_program": null,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  }
+ ],
+ "mix": {
+  "file": "mix.wav",
+  "formula": "mix = sum(gain_i * stem_i) over all stems, sample by sample",
+  "sample_rate": 48000,
+  "target_lufs": -16.0,
+  "true_peak_ceiling_dbtp": -1.0
+ },
+ "measured": {
+  "duration_s": 25.0,
+  "length_error_s": 0.0,
+  "stem_lengths_ok": true,
+  "lufs": -16.0,
+  "true_peak_dbtp": -1.17,
+  "stem_sum_residual_db": -129.1,
+  "bleed_estimate": {
+   "harmony": 0.0069,
+   "bass": 0.0057,
+   "melody": 0.0069,
+   "drums": 0.0027
+  },
+  "click_score_at_sections": 0.716,
+  "click_score_at_loop_point": null
+ },
+ "ducking": null,
+ "warnings": [],
+ "timings_s": {
+  "plan_s": 0.001,
+  "compose_s": 0.001,
+  "render_s": 1.471,
+  "master_s": 2.56,
+  "total_s": 4.678
+ },
+ "cost": {
+  "usd": 0.0,
+  "compute_usd": 0.0,
+  "planner_usd": 0.0,
+  "model": "compute_cost_per_hour_usd x job time + planner call"
+ },
+ "rights": {
+  "output_licence": "Original composition generated for the customer; free for commercial use. No samples, loops or recordings of existing music are used.",
+  "components": [
+   {
+    "component": "Composition engine (this repository)",
+    "role": "writes all notes from seeded random motifs over generic chord progressions",
+    "licence": "candidate's own code",
+    "url": ""
+   },
+   {
+    "component": "FluidR3_GM soundfont",
+    "role": "instrument sounds",
+    "licence": "MIT",
+    "url": "https://github.com/FluidSynth/fluidsynth/wiki/SoundFont"
+   },
+   {
+    "component": "FluidSynth",
+    "role": "software synthesiser (dynamically linked library)",
+    "licence": "LGPL-2.1",
+    "url": "https://github.com/FluidSynth/fluidsynth/blob/master/LICENSE"
+   },
+   {
+    "component": "pretty_midi",
+    "role": "MIDI handling",
+    "licence": "MIT",
+    "url": "https://github.com/craffel/pretty-midi/blob/main/LICENSE.txt"
+   },
+   {
+    "component": "pyloudnorm",
+    "role": "ITU-R BS.1770 loudness meter",
+    "licence": "MIT",
+    "url": "https://github.com/csteinmetz1/pyloudnorm/blob/master/LICENSE"
+   },
+   {
+    "component": "FFmpeg (Debian package) with LAME",
+    "role": "MP3 encoding and narration decoding, run as a separate command-line program (not linked)",
+    "licence": "GPL-2.0+ build of FFmpeg; LAME is LGPL-2.0; neither licence applies to the audio it produces",
+    "url": "https://ffmpeg.org/legal.html"
+   }
+  ]
+ },
+ "files": {
+  "stems/harmony.wav": "jobs/d1f2e5e12b744dcfae07656682431258/stems/harmony.wav",
+  "stems/bass.wav": "jobs/d1f2e5e12b744dcfae07656682431258/stems/bass.wav",
+  "stems/melody.wav": "jobs/d1f2e5e12b744dcfae07656682431258/stems/melody.wav",
+  "stems/drums.wav": "jobs/d1f2e5e12b744dcfae07656682431258/stems/drums.wav",
+  "mix.wav": "jobs/d1f2e5e12b744dcfae07656682431258/mix.wav",
+  "mix.mp3": "jobs/d1f2e5e12b744dcfae07656682431258/mix.mp3",
+  "music_manifest.json": "jobs/d1f2e5e12b744dcfae07656682431258/music_manifest.json",
+  "composition.mid": "jobs/d1f2e5e12b744dcfae07656682431258/composition.mid"
+ }
+}

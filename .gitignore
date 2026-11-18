@@ -5,6 +5,6 @@ __pycache__/
 prototype/out/**/*.wav
 prototype/listen/
 data/
-results/
+results/**/*.wav
 .pytest_cache/
 dump.rdb

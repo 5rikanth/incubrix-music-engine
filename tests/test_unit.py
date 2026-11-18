@@ -97,3 +97,17 @@ def test_master_is_exact_sum_and_hits_targets():
     assert abs(audio.lufs(mix, sr) + 16) <= 1.0
     assert audio.true_peak_db(mix) <= -1.0
     assert audio.stem_sum_residual_db(out, gains, mix) < -200
+
+
+def test_section_snap_stays_on_beat_with_margin():
+    """Section changes land on a beat and stay inside the brief's 0.5 s window for every style tempo."""
+    from musicengine.composer import Grid, MusicPlan, Section, snap_sections
+    for bpm in (60, 72, 85.3, 96, 120, 140):
+        beat = 60 / bpm
+        grid = Grid(bpm, beat, 4 * beat, 32, "exact", None)
+        for req in np.arange(0.3, 40, 0.37):
+            plan = MusicPlan("corporate", 45.0, 0, "major", [Section(float(req), 1)])
+            snap_sections(plan, grid)
+            s = plan.sections[0]
+            assert abs(s.start_s - req) <= min(0.5, max(beat / 2, 0.25)) + 1e-6, (bpm, req, s.start_s)
+            assert abs(s.start_s / beat - round(s.start_s / beat)) < 1e-4   # start_s is stored to the microsecond

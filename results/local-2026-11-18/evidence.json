@@ -1,0 +1,16 @@
+{
+ "determinism": {
+  "same_mix_sha256": true
+ },
+ "regenerate_drums": {
+  "stems/harmony.wav": "byte-identical",
+  "stems/bass.wav": "byte-identical",
+  "stems/melody.wav": "byte-identical",
+  "stems/drums.wav": "changed"
+ },
+ "ducking": {
+  "dip_under_speech_db": -10.0,
+  "change_in_pause_db": -0.6,
+  "change_before_speech_db": 0.0
+ }
+}

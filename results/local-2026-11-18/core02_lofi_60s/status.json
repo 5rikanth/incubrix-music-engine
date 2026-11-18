@@ -1,0 +1,53 @@
+{
+ "job_id": "b9fbda13a06348ef9d7f0679f0db04de",
+ "kind": "music",
+ "status": "succeeded",
+ "progress": 100,
+ "stage": "done",
+ "created_at": "2026-11-18T10:57:51.710+00:00",
+ "started_at": "2026-11-18T10:57:51.711+00:00",
+ "finished_at": "2026-11-18T10:58:03.860+00:00",
+ "attempts": 1,
+ "warnings": [],
+ "result": {
+  "files": {
+   "stems/harmony.wav": "http://localhost:8011/files/jobs/b9fbda13a06348ef9d7f0679f0db04de/stems/harmony.wav",
+   "stems/bass.wav": "http://localhost:8011/files/jobs/b9fbda13a06348ef9d7f0679f0db04de/stems/bass.wav",
+   "stems/melody.wav": "http://localhost:8011/files/jobs/b9fbda13a06348ef9d7f0679f0db04de/stems/melody.wav",
+   "stems/drums.wav": "http://localhost:8011/files/jobs/b9fbda13a06348ef9d7f0679f0db04de/stems/drums.wav",
+   "stems/texture.wav": "http://localhost:8011/files/jobs/b9fbda13a06348ef9d7f0679f0db04de/stems/texture.wav",
+   "mix.wav": "http://localhost:8011/files/jobs/b9fbda13a06348ef9d7f0679f0db04de/mix.wav",
+   "mix.mp3": "http://localhost:8011/files/jobs/b9fbda13a06348ef9d7f0679f0db04de/mix.mp3",
+   "music_manifest.json": "http://localhost:8011/files/jobs/b9fbda13a06348ef9d7f0679f0db04de/music_manifest.json",
+   "composition.mid": "http://localhost:8011/files/jobs/b9fbda13a06348ef9d7f0679f0db04de/composition.mid"
+  },
+  "manifest_url": "http://localhost:8011/files/jobs/b9fbda13a06348ef9d7f0679f0db04de/music_manifest.json",
+  "stems": [
+   "bass",
+   "drums",
+   "harmony",
+   "melody",
+   "texture"
+  ],
+  "summary": {
+   "style": "lofi",
+   "tempo_bpm": 64.0,
+   "key": "F major",
+   "measured": {
+    "duration_s": 60.0,
+    "lufs": -16.0,
+    "true_peak_dbtp": -1.16,
+    "stem_sum_residual_db": -128.9
+   },
+   "timings_s": {
+    "plan_s": 0.01,
+    "compose_s": 0.004,
+    "render_s": 2.403,
+    "master_s": 7.931,
+    "total_s": 12.109
+   },
+   "cost_usd": 0.0
+  }
+ },
+ "error": null
+}

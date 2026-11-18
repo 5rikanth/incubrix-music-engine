@@ -133,6 +133,33 @@ def test_ducking_with_uploaded_narration(env):
     assert drop_gap > -3, drop_gap                     # and comes back in the gap
 
 
+def _duck_job(env, voice, sr, key):
+    c = env["client"]
+    buf = io.BytesIO()
+    sf.write(buf, voice, sr, format="WAV")
+    up = c.post("/api/v1/uploads", files={"file": ("vo.wav", buf.getvalue(), "audio/wav")}).json()
+    body = {k: v for k, v in {**REQ, "duration_s": 10.0, "sections": None,
+                              "narration_url": up["narration_url"]}.items() if v is not None}
+    jid = submit(c, body, key).json()["job_id"]
+    run_queue(env)
+    return c.get(f"/api/v1/jobs/{jid}").json()
+
+
+def test_narration_without_speech_is_reported(env):
+    sr = 48000
+    j = _duck_job(env, np.zeros(10 * sr, dtype=np.float32), sr, "duck-silent")
+    assert j["status"] == "succeeded", j
+    assert "NO_SPEECH_DETECTED" in [w["code"] for w in j["warnings"]]
+
+
+def test_continuous_narration_is_reported(env):
+    sr = 48000
+    voice = speechlike(sr, pattern=((0.0, 0.2, False), (0.2, 10.0, True)))
+    j = _duck_job(env, voice, sr, "duck-continuous")
+    assert j["status"] == "succeeded", j
+    assert "NARRATION_CONTINUOUS" in [w["code"] for w in j["warnings"]]
+
+
 def test_render_failure_is_retried_then_reported(env):
     c = env["client"]
     ok = submit(c, REQ, "f1", {"X-Fault-Inject": "render_error_once"}).json()["job_id"]

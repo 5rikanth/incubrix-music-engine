@@ -31,6 +31,17 @@ AI models used *inside* the product at runtime (not coding assistants) are liste
 | Licence check | Claude found that the preinstalled TimGM6mb soundfont is GPL-2 and switched to FluidR3_GM (MIT) | Confirmed the licence text | SOURCES.md |
 | Measured results | Script output (no AI estimates): length error 0.000 s; stems-sum residual −149 dB; −16.3 to −16.9 LUFS; true peak −1.4 to −1.7 dBTP | Ran it | `prototype/out/*/manifest.json` |
 
+### 2026-11-18 — full service, deployment, measurements and documentation
+
+| What | AI's role | My role | Evidence |
+|---|---|---|---|
+| Service (`musicengine/`): API, Redis queue, workers, storage, planner adapters, ducking, regenerate-one-stem, batch runner | Claude wrote the code and tests from the brief's Integration Standard | Reviewed the design (stems rendered separately, no master-bus processing), ran the tests, chose what to keep | `tests/`, `openapi.yaml` |
+| Deployment to Azure | Claude wrote `docker-compose.prod.yml`, `deploy/Caddyfile`, `deploy/setup_server.sh` and diagnosed each failure from logs I pasted | Created the Azure VM, ran every command on the server, kept the keys and token private | `deploy/`, section 4 below |
+| Measurements | Claude wrote `scripts/evidence.py` and `scripts/pack_results.py`; every number is printed by these scripts or the batch runner, never estimated | Ran them locally and on the live demo | `results/` |
+| Section-timing margin | While checking results, Claude found one section change exactly 0.5 s from its request (the brief's limit) and tightened the bar-snap rule to 0.25 s, with a test | Approved the change | `musicengine/composer.py`, `tests/test_unit.py` |
+| Licence review | Claude checked every dependency's licence; found that the manifest called Debian's FFmpeg an "LGPL build" (it is GPL, run as a separate program) and corrected it; documented Redis 7.4+ and MinIO licences | Read SOURCES.md | `SOURCES.md` |
+| README, REPORT, SOURCES | Claude drafted them from the measured results | Checked them against the results and edited | `README.md`, `REPORT.md`, `SOURCES.md` |
+
 ## 4. Things AI got wrong (and how they were fixed)
 
 | Date | Problem | Fix |

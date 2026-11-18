@@ -1,0 +1,51 @@
+{
+ "job_id": "3cb192effa38434c85c377d861107589",
+ "kind": "music",
+ "status": "succeeded",
+ "progress": 100,
+ "stage": "done",
+ "created_at": "2026-11-18T10:57:51.725+00:00",
+ "started_at": "2026-11-18T10:58:03.861+00:00",
+ "finished_at": "2026-11-18T10:58:11.142+00:00",
+ "attempts": 1,
+ "warnings": [],
+ "result": {
+  "files": {
+   "stems/harmony.wav": "http://localhost:8011/files/jobs/3cb192effa38434c85c377d861107589/stems/harmony.wav",
+   "stems/bass.wav": "http://localhost:8011/files/jobs/3cb192effa38434c85c377d861107589/stems/bass.wav",
+   "stems/melody.wav": "http://localhost:8011/files/jobs/3cb192effa38434c85c377d861107589/stems/melody.wav",
+   "stems/drums.wav": "http://localhost:8011/files/jobs/3cb192effa38434c85c377d861107589/stems/drums.wav",
+   "mix.wav": "http://localhost:8011/files/jobs/3cb192effa38434c85c377d861107589/mix.wav",
+   "mix.mp3": "http://localhost:8011/files/jobs/3cb192effa38434c85c377d861107589/mix.mp3",
+   "music_manifest.json": "http://localhost:8011/files/jobs/3cb192effa38434c85c377d861107589/music_manifest.json",
+   "composition.mid": "http://localhost:8011/files/jobs/3cb192effa38434c85c377d861107589/composition.mid"
+  },
+  "manifest_url": "http://localhost:8011/files/jobs/3cb192effa38434c85c377d861107589/music_manifest.json",
+  "stems": [
+   "bass",
+   "drums",
+   "harmony",
+   "melody"
+  ],
+  "summary": {
+   "style": "acoustic",
+   "tempo_bpm": 101.3333,
+   "key": "G major",
+   "measured": {
+    "duration_s": 45.0,
+    "lufs": -16.0,
+    "true_peak_dbtp": -1.23,
+    "stem_sum_residual_db": -127.6
+   },
+   "timings_s": {
+    "plan_s": 0.002,
+    "compose_s": 0.002,
+    "render_s": 2.149,
+    "master_s": 3.966,
+    "total_s": 7.236
+   },
+   "cost_usd": 0.0
+  }
+ },
+ "error": null
+}

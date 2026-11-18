@@ -1,0 +1,211 @@
+{
+ "schema_version": "1.0",
+ "job_id": "8448519b62ab43ed94081fc2b0d3ce52",
+ "created_at": "2026-11-18T10:58:43.249731+00:00",
+ "engine": {
+  "name": "incubrix-music-engine",
+  "version": "0.3.0",
+  "approach": "symbolic (MIDI) composition rendered per instrument"
+ },
+ "ai_generated": true,
+ "label": "AI-generated music (algorithmic composition)",
+ "request": {
+  "prompt": "upbeat corporate sting",
+  "duration_s": 5.0,
+  "loopable": false,
+  "seed": 13,
+  "output": {
+   "sample_rate": 48000,
+   "target_lufs": -16.0,
+   "formats": [
+    "wav",
+    "mp3"
+   ]
+  }
+ },
+ "seed": 13,
+ "plan": {
+  "style": "corporate",
+  "style_description": "calm, positive, clean piano and guitar for business and product videos",
+  "language": "en",
+  "planner": {
+   "provider": "rules",
+   "model": "rules-v1",
+   "hints": {}
+  }
+ },
+ "music": {
+  "tempo_bpm": 96.0,
+  "time_signature": "4/4",
+  "key": "G major",
+  "scale": "major",
+  "bar_duration_s": 2.5,
+  "beat_duration_s": 0.625,
+  "end_mode": "exact",
+  "final_hit_s": 2.5,
+  "loopable": false,
+  "beat_times_s": [
+   0.0,
+   0.625,
+   1.25,
+   1.875,
+   2.5,
+   3.125,
+   3.75,
+   4.375,
+   5.0
+  ],
+  "bar_times_s": [
+   0.0,
+   2.5,
+   5.0
+  ]
+ },
+ "sections": [
+  {
+   "mood": "steady",
+   "energy": 2,
+   "requested_start_s": 0.0,
+   "start_s": 0.0,
+   "snap_error_s": 0.0,
+   "on_beat": true,
+   "active_stems": [
+    "harmony",
+    "bass",
+    "melody",
+    "drums"
+   ]
+  }
+ ],
+ "stems": [
+  {
+   "name": "harmony",
+   "file": "stems/harmony.wav",
+   "gain": 0.3532047458261306,
+   "gain_db": -9.039,
+   "instrument": "Acoustic Grand Piano",
+   "gm_program": 0,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "bass",
+   "file": "stems/bass.wav",
+   "gain": 0.40366256665854894,
+   "gain_db": -7.88,
+   "instrument": "Electric Bass (finger)",
+   "gm_program": 33,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "melody",
+   "file": "stems/melody.wav",
+   "gain": 0.30274692499379446,
+   "gain_db": -10.378,
+   "instrument": "Acoustic Guitar (steel)",
+   "gm_program": 25,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "drums",
+   "file": "stems/drums.wav",
+   "gain": 0.30274692499381795,
+   "gain_db": -10.378,
+   "instrument": "drum kit (GM channel 10)",
+   "gm_program": null,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  }
+ ],
+ "mix": {
+  "file": "mix.wav",
+  "formula": "mix = sum(gain_i * stem_i) over all stems, sample by sample",
+  "sample_rate": 48000,
+  "target_lufs": -16.0,
+  "true_peak_ceiling_dbtp": -1.0
+ },
+ "measured": {
+  "duration_s": 5.0,
+  "length_error_s": 0.0,
+  "stem_lengths_ok": true,
+  "lufs": -16.0,
+  "true_peak_dbtp": -1.15,
+  "stem_sum_residual_db": -128.2,
+  "bleed_estimate": {
+   "harmony": 0.0445,
+   "bass": 0.0445,
+   "melody": 0.0442,
+   "drums": 0.0031
+  },
+  "click_score_at_sections": 0.0,
+  "click_score_at_loop_point": null
+ },
+ "ducking": null,
+ "warnings": [],
+ "timings_s": {
+  "plan_s": 0.001,
+  "compose_s": 0.001,
+  "render_s": 0.881,
+  "master_s": 0.388,
+  "total_s": 1.46
+ },
+ "cost": {
+  "usd": 0.0,
+  "compute_usd": 0.0,
+  "planner_usd": 0.0,
+  "model": "compute_cost_per_hour_usd x job time + planner call"
+ },
+ "rights": {
+  "output_licence": "Original composition generated for the customer; free for commercial use. No samples, loops or recordings of existing music are used.",
+  "components": [
+   {
+    "component": "Composition engine (this repository)",
+    "role": "writes all notes from seeded random motifs over generic chord progressions",
+    "licence": "candidate's own code",
+    "url": ""
+   },
+   {
+    "component": "FluidR3_GM soundfont",
+    "role": "instrument sounds",
+    "licence": "MIT",
+    "url": "https://github.com/FluidSynth/fluidsynth/wiki/SoundFont"
+   },
+   {
+    "component": "FluidSynth",
+    "role": "software synthesiser (dynamically linked library)",
+    "licence": "LGPL-2.1",
+    "url": "https://github.com/FluidSynth/fluidsynth/blob/master/LICENSE"
+   },
+   {
+    "component": "pretty_midi",
+    "role": "MIDI handling",
+    "licence": "MIT",
+    "url": "https://github.com/craffel/pretty-midi/blob/main/LICENSE.txt"
+   },
+   {
+    "component": "pyloudnorm",
+    "role": "ITU-R BS.1770 loudness meter",
+    "licence": "MIT",
+    "url": "https://github.com/csteinmetz1/pyloudnorm/blob/master/LICENSE"
+   },
+   {
+    "component": "FFmpeg (Debian package) with LAME",
+    "role": "MP3 encoding and narration decoding, run as a separate command-line program (not linked)",
+    "licence": "GPL-2.0+ build of FFmpeg; LAME is LGPL-2.0; neither licence applies to the audio it produces",
+    "url": "https://ffmpeg.org/legal.html"
+   }
+  ]
+ },
+ "files": {
+  "stems/harmony.wav": "jobs/8448519b62ab43ed94081fc2b0d3ce52/stems/harmony.wav",
+  "stems/bass.wav": "jobs/8448519b62ab43ed94081fc2b0d3ce52/stems/bass.wav",
+  "stems/melody.wav": "jobs/8448519b62ab43ed94081fc2b0d3ce52/stems/melody.wav",
+  "stems/drums.wav": "jobs/8448519b62ab43ed94081fc2b0d3ce52/stems/drums.wav",
+  "mix.wav": "jobs/8448519b62ab43ed94081fc2b0d3ce52/mix.wav",
+  "mix.mp3": "jobs/8448519b62ab43ed94081fc2b0d3ce52/mix.mp3",
+  "music_manifest.json": "jobs/8448519b62ab43ed94081fc2b0d3ce52/music_manifest.json",
+  "composition.mid": "jobs/8448519b62ab43ed94081fc2b0d3ce52/composition.mid"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "job_id": "02d532fed17d499f8ec41da8d4571e9b",
+ "kind": "music",
+ "status": "failed",
+ "progress": 25,
+ "stage": "failed",
+ "created_at": "2026-11-18T10:57:51.885+00:00",
+ "started_at": "2026-11-18T10:59:28.532+00:00",
+ "finished_at": "2026-11-18T10:59:28.534+00:00",
+ "attempts": 1,
+ "warnings": [],
+ "result": null,
+ "error": {
+  "code": "RENDER_FAILED",
+  "message": "Audio rendering failed after 2 attempts: injected fault: renderer crashed (attempt 2)",
+  "retryable": true,
+  "details": {}
+ }
+}
