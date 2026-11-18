@@ -376,7 +376,7 @@ components:
       properties:
         file:
           type: string
-          contentMediaType: application/octet-stream
+          format: binary
           title: File
       type: object
       required:
@@ -394,7 +394,6 @@ components:
           type: boolean
           title: Retryable
         details:
-          additionalProperties: true
           type: object
           title: Details
           default: {}
@@ -475,15 +474,13 @@ components:
           default: 0
         warnings:
           items:
-            additionalProperties: true
             type: object
           type: array
           title: Warnings
           default: []
         result:
           anyOf:
-          - additionalProperties: true
-            type: object
+          - type: object
           - type: 'null'
           title: Result
         error:

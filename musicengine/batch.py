@@ -42,8 +42,14 @@ def run(args) -> int:
         d.mkdir(exist_ok=True)
         (d / "request.json").write_text(json.dumps(req, indent=1))
         extra = req.pop("_headers", {})
-        r = client.post("/api/v1/music/jobs", json=req,
-                        headers={"Idempotency-Key": f"batch-{args.run_id}-{name}", **extra})
+        for _ in range(6):  # respect the service's rate limit: wait Retry-After and try again
+            r = client.post("/api/v1/music/jobs", json=req,
+                            headers={"Idempotency-Key": f"batch-{args.run_id}-{name}", **extra})
+            if r.status_code != 429:
+                break
+            wait = int(r.headers.get("Retry-After", "10"))
+            print(f"[{name}] rate limited, waiting {wait}s")
+            time.sleep(wait + 1)
         if r.status_code != 202:
             (d / "status.json").write_text(json.dumps(r.json(), indent=1))
             rows.append({"case": name, "status": f"rejected {r.status_code}",
