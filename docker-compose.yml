@@ -54,6 +54,7 @@ services:
   # one-command test run with no API keys:  docker compose run --rm tests
   tests:
     build: .
+    image: incubrix-music-engine-api   # same image as the API, so `up --build` keeps tests current
     profiles: ["test"]
     command: ["python", "-m", "pytest", "-q"]
     environment:
