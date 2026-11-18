@@ -77,11 +77,11 @@ All 25 test inputs were run with the batch runner through the full service. The 
 | Measure | Value |
 |---|---|
 | Time to make 60 s of music, first job after a worker starts ("cold") | 8.5 s (cinematic). Cold and warm are the same, because there is no model to load; the soundfont loads per render in well under a second. |
-| Time to make 60 s of music, warm, 4 styles | 8.8 to 13.3 s (mean 10.6 s); about 6× faster than real time |
+| Time to make 60 s of music, warm, 4 styles | 8.8 to 13.3 s (mean 10.8 s); about 5.5× faster than real time |
 | Where the time goes | mastering (limiter and true-peak loop) about two-thirds, rendering about one-fifth, planning and composing < 0.1% |
 | Throughput, one 2-vCPU server with 2 workers | 1,125 s of music in 131 s of wall time, so **8.6 minutes of music per minute** |
 | Jobs at once per server | 2 (one per vCPU; the work is CPU-bound). More jobs wait in the queue; add workers or servers to scale. |
-| Cost per minute of music | about **$0.0001** (VM at about $0.04/hour × 10.6 s of compute). No API or model fees. The VM costs about $0.04/hour whether busy or idle. |
+| Cost per minute of music | about **$0.0001** (VM at about $0.04/hour × 10.8 s of compute). No API or model fees. The VM costs about $0.04/hour whether busy or idle. |
 | Live demo, brief's example request (45 s) | 45.0 s, −16.0 LUFS, −1.22 dBTP, residual −127.6 dB, made in 5.2 s |
 
 ## 4. What does not work, or only partly
