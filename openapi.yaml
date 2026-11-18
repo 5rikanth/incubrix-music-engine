@@ -1,0 +1,677 @@
+openapi: 3.1.0
+info:
+  title: IncuBrix AI Background Music Engine
+  description: Original, commercially safe instrumental music that fits a video exactly,
+    with real instrument stems. Slow work runs as background jobs.
+  version: 0.3.0
+paths:
+  /health:
+    get:
+      tags:
+      - ops
+      summary: Health
+      description: 'Liveness: the process is up.'
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Unprocessable Content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /ready:
+    get:
+      tags:
+      - ops
+      summary: Ready
+      description: 'Readiness: Redis, storage and the soundfont are available.'
+      operationId: ready_ready_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Unprocessable Content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/music/jobs:
+    post:
+      tags:
+      - music
+      summary: Create Music Job
+      description: Start a music job. Returns 202 with a job_id; poll GET /api/v1/jobs/{job_id}.
+      operationId: create_music_job_api_v1_music_jobs_post
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            maxLength: 200
+          - type: 'null'
+          title: Idempotency-Key
+      - name: X-Fault-Inject
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Fault-Inject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MusicJobRequest'
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobAccepted'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Internal Server Error
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+  /api/v1/music/jobs/{job_id}/regenerate:
+    post:
+      tags:
+      - music
+      summary: Regenerate Stem
+      description: Regenerate ONE stem of a finished job with a new seed; every other
+        stem file stays identical.
+      operationId: regenerate_stem_api_v1_music_jobs__job_id__regenerate_post
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Job Id
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            maxLength: 200
+          - type: 'null'
+          title: Idempotency-Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegenerateRequest'
+      responses:
+        '202':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobAccepted'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Internal Server Error
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Conflict
+  /api/v1/jobs/{job_id}:
+    get:
+      tags:
+      - jobs
+      summary: Get Job
+      description: Job status (queued, running, succeeded, failed), progress 0-100
+        and result links.
+      operationId: get_job_api_v1_jobs__job_id__get
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Job Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobStatus'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Internal Server Error
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Not Found
+  /api/v1/uploads:
+    post:
+      tags:
+      - files
+      summary: Upload
+      description: Upload a narration file; use the returned narration_url in a music
+        job.
+      operationId: upload_api_v1_uploads_post
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+            maxLength: 200
+          - type: 'null'
+          title: Idempotency-Key
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_upload_api_v1_uploads_post'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadResponse'
+        '401':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unauthorized
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Unprocessable Content
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Too Many Requests
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Internal Server Error
+        '413':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Content Too Large
+  /api/v1/styles:
+    get:
+      tags:
+      - music
+      summary: List Styles
+      description: Styles the engine can write (the planner picks one from the prompt).
+      operationId: list_styles_api_v1_styles_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Unprocessable Content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    Body_upload_api_v1_uploads_post:
+      properties:
+        file:
+          type: string
+          contentMediaType: application/octet-stream
+          title: File
+      type: object
+      required:
+      - file
+      title: Body_upload_api_v1_uploads_post
+    ErrorBody:
+      properties:
+        code:
+          type: string
+          title: Code
+        message:
+          type: string
+          title: Message
+        retryable:
+          type: boolean
+          title: Retryable
+        details:
+          additionalProperties: true
+          type: object
+          title: Details
+          default: {}
+      type: object
+      required:
+      - code
+      - message
+      - retryable
+      title: ErrorBody
+    ErrorResponse:
+      properties:
+        error:
+          $ref: '#/components/schemas/ErrorBody'
+      type: object
+      required:
+      - error
+      title: ErrorResponse
+    JobAccepted:
+      properties:
+        job_id:
+          type: string
+          title: Job Id
+        status:
+          type: string
+          title: Status
+        status_url:
+          type: string
+          title: Status Url
+        idempotent_replay:
+          type: boolean
+          title: Idempotent Replay
+          default: false
+      type: object
+      required:
+      - job_id
+      - status
+      - status_url
+      title: JobAccepted
+    JobStatus:
+      properties:
+        job_id:
+          type: string
+          title: Job Id
+        kind:
+          type: string
+          title: Kind
+        status:
+          type: string
+          enum:
+          - queued
+          - running
+          - succeeded
+          - failed
+          title: Status
+        progress:
+          type: integer
+          title: Progress
+        stage:
+          type: string
+          title: Stage
+          default: ''
+        created_at:
+          type: string
+          title: Created At
+        started_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Started At
+        finished_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Finished At
+        attempts:
+          type: integer
+          title: Attempts
+          default: 0
+        warnings:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Warnings
+          default: []
+        result:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Result
+        error:
+          anyOf:
+          - $ref: '#/components/schemas/ErrorBody'
+          - type: 'null'
+      type: object
+      required:
+      - job_id
+      - kind
+      - status
+      - progress
+      - created_at
+      title: JobStatus
+    MusicJobRequest:
+      properties:
+        prompt:
+          type: string
+          maxLength: 1000
+          minLength: 1
+          title: Prompt
+        duration_s:
+          type: number
+          maximum: 300.0
+          minimum: 5.0
+          title: Duration S
+          description: 5 to 300 seconds.
+        sections:
+          anyOf:
+          - items:
+              $ref: '#/components/schemas/SectionIn'
+            type: array
+            maxItems: 50
+          - type: 'null'
+          title: Sections
+        tempo_bpm:
+          anyOf:
+          - type: number
+            maximum: 220.0
+            minimum: 40.0
+          - type: 'null'
+          title: Tempo Bpm
+        key:
+          anyOf:
+          - type: string
+            maxLength: 20
+          - type: 'null'
+          title: Key
+          description: e.g. 'D minor', 'F#', 'Bb major'.
+        loopable:
+          type: boolean
+          title: Loopable
+          default: false
+        narration_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Narration Url
+          description: http(s) URL or upload:// reference from POST /api/v1/uploads.
+        seed:
+          anyOf:
+          - type: integer
+            maximum: 2147483647.0
+            minimum: 0.0
+          - type: 'null'
+          title: Seed
+        style:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Style
+          description: 'Optional style override: [''acoustic'', ''ambient'', ''cinematic'',
+            ''corporate'', ''electronic'', ''epic'', ''hiphop'', ''jazz'', ''lofi'',
+            ''playful'', ''rock'', ''tense'']'
+        output:
+          $ref: '#/components/schemas/OutputIn'
+          default:
+            sample_rate: 48000
+            target_lufs: -16.0
+            formats:
+            - wav
+            - mp3
+        callback_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Callback Url
+          description: Called with the final job status, signed with HMAC-SHA256 in
+            X-IncuBrix-Signature.
+      type: object
+      required:
+      - prompt
+      - duration_s
+      title: MusicJobRequest
+      examples:
+      - duration_s: 45.0
+        prompt: warm, optimistic acoustic pop for a product launch, builds to an uplifting
+          finish
+        sections:
+        - mood: calm intro
+          start_s: 0.0
+        - mood: build-up
+          start_s: 12.5
+        - mood: uplifting peak
+          start_s: 30.0
+        seed: 42
+    OutputIn:
+      properties:
+        sample_rate:
+          type: integer
+          enum:
+          - 48000
+          - 44100
+          title: Sample Rate
+          default: 48000
+        target_lufs:
+          type: number
+          maximum: -8.0
+          minimum: -30.0
+          title: Target Lufs
+          default: -16.0
+        formats:
+          items:
+            type: string
+            enum:
+            - wav
+            - mp3
+          type: array
+          title: Formats
+          default:
+          - wav
+          - mp3
+      type: object
+      title: OutputIn
+    RegenerateRequest:
+      properties:
+        stem:
+          type: string
+          title: Stem
+          description: Name of the stem to regenerate, e.g. 'drums'.
+        stem_seed:
+          anyOf:
+          - type: integer
+            maximum: 2147483647.0
+            minimum: 0.0
+          - type: 'null'
+          title: Stem Seed
+          description: New seed for that stem only.
+        callback_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Callback Url
+      type: object
+      required:
+      - stem
+      title: RegenerateRequest
+    SectionIn:
+      properties:
+        start_s:
+          type: number
+          minimum: 0.0
+          title: Start S
+          description: Section start in seconds (snapped to the nearest beat).
+        mood:
+          type: string
+          maxLength: 200
+          title: Mood
+          description: Mood or energy words, e.g. 'calm intro', 'uplifting peak'.
+          default: ''
+      type: object
+      required:
+      - start_s
+      title: SectionIn
+    UploadResponse:
+      properties:
+        upload_id:
+          type: string
+          title: Upload Id
+        narration_url:
+          type: string
+          title: Narration Url
+        bytes:
+          type: integer
+          title: Bytes
+      type: object
+      required:
+      - upload_id
+      - narration_url
+      - bytes
+      title: UploadResponse

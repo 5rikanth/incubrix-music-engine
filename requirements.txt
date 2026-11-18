@@ -1,0 +1,18 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-multipart==0.0.20
+redis==5.2.1
+boto3==1.35.90
+httpx==0.28.1
+numpy==2.2.1
+scipy==1.15.0
+soundfile==0.13.0
+pyloudnorm==0.1.1
+pretty_midi==0.2.10
+pyfluidsynth==1.3.4
+PyYAML==6.0.2
+# tests
+pytest==8.3.4
+fakeredis==2.26.2

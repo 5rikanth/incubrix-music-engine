@@ -1,0 +1,27 @@
+{
+ "prompt": "corporate",
+ "duration_s": 20,
+ "seed": 17,
+ "sections": [
+  {
+   "start_s": 0,
+   "mood": "intro"
+  },
+  {
+   "start_s": 5,
+   "mood": "build"
+  },
+  {
+   "start_s": 5.8,
+   "mood": "peak"
+  },
+  {
+   "start_s": 6.5,
+   "mood": "drop"
+  },
+  {
+   "start_s": 40,
+   "mood": "outro"
+  }
+ ]
+}
