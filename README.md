@@ -8,7 +8,7 @@ This service turns a mood prompt and a video's timing into an **original instrum
 - `music_manifest.json`: tempo, key, beat and bar grid, stem gains, loudness, timings, cost and rights
 - `composition.mid`
 
-**Live demo:** `https://172-198-78-77.sslip.io` (API docs at `/docs`; the bearer token is in the Submission Form)
+**Live demo:** `https://172-198-78-77.sslip.io` (API docs at `/docs`: click **Authorize** and paste the bearer token from the Submission Form)
 **Report:** [REPORT.md](REPORT.md) · **Sources and licences:** [SOURCES.md](SOURCES.md) · **AI use:** [AI_USE.md](AI_USE.md) · **API contract:** [openapi.yaml](openapi.yaml)
 
 ## How it works

@@ -287,3 +287,24 @@ def local_file(key: str):
 @app.get("/", include_in_schema=False)
 def root():
     return {"service": "incubrix-music-engine", "docs": "/docs", "health": "/health"}
+
+
+# --------------------------------------------------------------------------- OpenAPI: declare the bearer token
+# The token is checked in context_mw; declaring it here adds the "Authorize" button to /docs and documents it.
+def _openapi_with_auth():
+    if app.openapi_schema:
+        return app.openapi_schema
+    from fastapi.openapi.utils import get_openapi
+    schema = get_openapi(title=app.title, version=app.version, description=app.description, routes=app.routes)
+    schema.setdefault("components", {})["securitySchemes"] = {
+        "bearerAuth": {"type": "http", "scheme": "bearer",
+                       "description": "Required when API_TOKEN is set (the public demo). Send 'Authorization: Bearer <token>'."}}
+    schema["security"] = [{"bearerAuth": []}]
+    for path in ("/health", "/ready"):
+        for op in schema.get("paths", {}).get(path, {}).values():
+            op["security"] = []
+    app.openapi_schema = schema
+    return schema
+
+
+app.openapi = _openapi_with_auth
