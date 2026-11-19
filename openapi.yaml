@@ -678,7 +678,8 @@ components:
     bearerAuth:
       type: http
       scheme: bearer
-      description: 'Required when API_TOKEN is set (the public demo). Send ''Authorization:
-        Bearer <token>''.'
+      description: 'Required when API_TOKEN is set (the public demo). Click Authorize
+        and paste the token; requests then carry the header Authorization: Bearer
+        YOUR_TOKEN.'
 security:
 - bearerAuth: []

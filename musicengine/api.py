@@ -298,7 +298,7 @@ def _openapi_with_auth():
     schema = get_openapi(title=app.title, version=app.version, description=app.description, routes=app.routes)
     schema.setdefault("components", {})["securitySchemes"] = {
         "bearerAuth": {"type": "http", "scheme": "bearer",
-                       "description": "Required when API_TOKEN is set (the public demo). Send 'Authorization: Bearer <token>'."}}
+                       "description": "Required when API_TOKEN is set (the public demo). Click Authorize and paste the token; requests then carry the header Authorization: Bearer YOUR_TOKEN."}}
     schema["security"] = [{"bearerAuth": []}]
     for path in ("/health", "/ready"):
         for op in schema.get("paths", {}).get(path, {}).values():
