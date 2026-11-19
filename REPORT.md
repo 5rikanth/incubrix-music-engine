@@ -113,7 +113,7 @@ No audio from existing music is used anywhere. Every note is written by the comp
 | Per case: request, status, manifest, MIDI, MP3 mix, logs | `results/local-2026-11-18/<case>/` |
 | Determinism, regenerate one stem, ducking | `results/local-2026-11-18/evidence.json` (from `scripts/evidence.py`) |
 | Full service logs (JSON, with job_id and correlation_id) | `results/local-2026-11-18/service_logs.jsonl` |
-| Live demo runs | `results/live-2026-11-18/` |
+| Live demo runs (same 25 inputs against the public URL) | `results/live-<date>/` (made by `deploy/live_run.sh`) |
 | Test suite (33 tests) | `tests/`; run `docker compose run --rm tests` |
-| Full WAV audio pack (mixes and stems) | GitHub release `audio-pack-2026-11-18` |
+| WAV mixes and stems | not committed (about 1 GB); regenerate any case from its `request.json` with the batch runner, locally or on the live demo (the same request and seed give the same mix, `evidence.json`) |
 | Problems found and fixed | `AI_USE.md` |
