@@ -8,7 +8,7 @@ This service turns a mood prompt and a video's timing into an **original instrum
 - `music_manifest.json`: tempo, key, beat and bar grid, stem gains, loudness, timings, cost and rights
 - `composition.mid`
 
-**Live demo:** `https://172-198-78-77.sslip.io` (API docs at `/docs`: click **Authorize** and paste the bearer token from the Submission Form)
+**Live demo:** `https://172-198-78-77.sslip.io` (web UI at `/ui`; API docs at `/docs`: click **Authorize** and paste the bearer token from the Submission Form)
 **Report:** [REPORT.md](REPORT.md) · **Sources and licences:** [SOURCES.md](SOURCES.md) · **AI use:** [AI_USE.md](AI_USE.md) · **API contract:** [openapi.yaml](openapi.yaml)
 
 ## How it works
@@ -59,15 +59,15 @@ curl -s localhost:8000/ready                          # {"status":"ready",...}
 curl -s -X POST localhost:8000/api/v1/music/jobs -H 'Content-Type: application/json' \
      -H 'Idempotency-Key: demo-1' -d '{"prompt":"warm acoustic pop, builds to an uplifting finish","duration_s":45,"seed":42}'
 curl -s localhost:8000/api/v1/jobs/<job_id>           # status, progress 0-100, download links
-docker compose run --rm tests                         # all 33 tests (unit, integration, end-to-end), no keys
+docker compose run --rm tests                         # all 36 tests (unit, integration, end-to-end), no keys
 ```
 
-Open `http://localhost:8000/docs` to try every route in the browser.
+Open `http://localhost:8000/ui` for a one-page web UI (prompt, length, mood changes, voiceover; plays the mix and each stem), or `http://localhost:8000/docs` to try every route.
 
 ## Tests and batch runner
 
 ```bash
-docker compose run --rm tests                                           # 33 tests, no API keys
+docker compose run --rm tests                                           # 36 tests, no API keys
 python -m musicengine.batch --input tests/cases --out results/run1 \
        --api http://localhost:8000 [--token T] [--skip-audio]           # 25 test inputs
 python -m scripts.evidence --api http://localhost:8000 --out results/evidence.json  # determinism, regenerate, ducking
@@ -114,6 +114,7 @@ Every error has this shape: `{"error": {"code", "message", "retryable", "details
 | `NARRATION_FETCH_FAILED` | in job | yes | The narration URL could not be downloaded |
 | `NARRATION_URL_INVALID` | in job | no | `narration_url` is not `http(s)://` or `upload://` |
 | `NARRATION_TOO_LARGE` | in job | no | The narration file is over the limit |
+| `NARRATION_UNREADABLE` | in job | no | The narration file has no readable audio (not an audio or video file) |
 | `SOURCE_JOB_NOT_READY` | in job | no | Regenerate: the source job had not succeeded |
 | `CLIPPING_DETECTED` | in job | no | Safety check: the mix would clip |
 

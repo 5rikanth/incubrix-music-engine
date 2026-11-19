@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IncuBrix Music Engine</title>
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e4e2dc; --accent:#3b5bdb; --ok:#2b8a3e; --warn:#b35c00; --err:#c92a2a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:860px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:16px; }
+  label { display:block; font-weight:600; font-size:13px; margin:14px 0 6px; }
+  label:first-child { margin-top:0; }
+  input[type=text], input[type=password], input[type=number], textarea, select {
+    width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+  textarea { min-height:70px; resize:vertical; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; }
+  .row > div { flex:1; min-width:150px; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .chip { border:1px solid var(--line); background:#fafaf8; border-radius:999px; padding:4px 10px; font-size:13px; cursor:pointer; }
+  .chip:hover { border-color:var(--accent); color:var(--accent); }
+  button.primary { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:11px 20px; font:inherit; font-weight:600; cursor:pointer; }
+  button.primary:disabled { opacity:.5; cursor:default; }
+  button.small { border:1px solid var(--line); background:#fff; border-radius:6px; padding:4px 10px; font:inherit; font-size:13px; cursor:pointer; }
+  .section-row { display:flex; gap:8px; margin-bottom:6px; }
+  .section-row input:first-child { width:90px; flex:none; }
+  .hint { color:var(--muted); font-size:13px; }
+  .status { font-size:14px; margin-top:12px; min-height:20px; }
+  .bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin-top:6px; }
+  .bar > div { height:100%; width:0; background:var(--accent); transition:width .4s; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:14px 0; }
+  .stat { background:#fafaf8; border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  .stat b { display:block; font-size:17px; }
+  .stat span { color:var(--muted); font-size:12px; }
+  audio { width:100%; }
+  .stem { display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line); }
+  .stem .name { width:80px; font-weight:600; text-transform:capitalize; }
+  .stem audio { flex:1; height:32px; }
+  .warn { color:var(--warn); font-size:14px; margin:4px 0; }
+  .err { color:var(--err); font-size:14px; }
+  .links a { margin-right:14px; font-size:14px; color:var(--accent); }
+  .hidden { display:none; }
+  details summary { cursor:pointer; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>IncuBrix AI Background Music Engine</h1>
+  <p class="sub">Describe the mood, set the length, and get an original instrumental track with separate instrument stems.</p>
+
+  <div class="card">
+    <label for="token">Access token</label>
+    <input id="token" type="password" placeholder="Paste the demo access token" autocomplete="off">
+    <div class="hint">Kept only in this browser tab. Not needed when the server runs without a token (local use).</div>
+  </div>
+
+  <div class="card">
+    <label for="prompt">What should the music feel like?</label>
+    <textarea id="prompt">calm lo-fi beat for a study vlog, gets warmer at the end</textarea>
+    <div class="chips" id="presets"></div>
+
+    <div class="row">
+      <div>
+        <label for="duration">Length (seconds, 5–300)</label>
+        <input id="duration" type="number" min="5" max="300" step="0.5" value="30">
+      </div>
+      <div>
+        <label for="seed">Seed (optional)</label>
+        <input id="seed" type="number" min="0" placeholder="random">
+      </div>
+      <div>
+        <label for="loop">Seamless loop</label>
+        <select id="loop"><option value="false">No</option><option value="true">Yes</option></select>
+      </div>
+    </div>
+
+    <label>Mood changes at video cut points (optional)</label>
+    <div id="sections"></div>
+    <button class="small" id="addSection" type="button">+ Add a mood change</button>
+
+    <details style="margin-top:14px">
+      <summary>Voiceover: lower the music under speech (optional)</summary>
+      <label for="narration">Voiceover file (WAV, MP3 or a video with speech)</label>
+      <input id="narration" type="file" accept="audio/*,video/*">
+    </details>
+
+    <div style="margin-top:18px"><button class="primary" id="go">Generate music</button></div>
+    <div class="status" id="status"></div>
+    <div class="bar hidden" id="bar"><div></div></div>
+  </div>
+
+  <div class="card hidden" id="result">
+    <label>Mix</label>
+    <audio id="mix" controls preload="none"></audio>
+    <div id="duckedWrap" class="hidden">
+      <label>Mix, lowered under the voiceover</label>
+      <audio id="ducked" controls preload="none"></audio>
+    </div>
+    <div id="warnings"></div>
+    <div class="stats" id="stats"></div>
+
+    <label>Stems: each instrument on its own</label>
+    <div class="hint">The mix is exactly the sum of these parts. "New take" rewrites one part and keeps the others identical.</div>
+    <div id="stems"></div>
+    <div class="links" id="links" style="margin-top:12px"></div>
+  </div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const PRESETS = {
+  "Cinematic": "cinematic, emotional strings building to a hopeful peak",
+  "Lo-fi": "calm lo-fi beat for a study vlog, gets warmer at the end",
+  "Corporate": "clean, positive corporate background for a product explainer",
+  "Electronic": "energetic electronic track for a tech launch",
+  "Acoustic": "warm acoustic pop, builds to an uplifting finish",
+  "Tense": "tense, suspenseful thriller underscore",
+  "Playful": "playful, bouncy music for a kids cartoon",
+  "Ambient": "slow ambient pads for a meditation video",
+  "Hip-hop": "laid-back hip-hop beat for a street-style vlog",
+  "Epic": "epic trailer music with big drums",
+  "Rock": "driving rock track for a sports highlight",
+  "Jazz": "relaxed jazz for a café scene",
+};
+try { $("token").value = sessionStorage.getItem("ib_token") || ""; } catch (e) {}
+$("token").addEventListener("change", () => { try { sessionStorage.setItem("ib_token", $("token").value.trim()); } catch (e) {} });
+
+for (const [name, text] of Object.entries(PRESETS)) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.textContent = name;
+  b.onclick = () => { $("prompt").value = text; };
+  $("presets").appendChild(b);
+}
+
+function addSection(start = "", mood = "") {
+  const row = document.createElement("div");
+  row.className = "section-row";
+  row.innerHTML = '<input type="number" min="0" step="0.1" placeholder="start s"><input type="text" placeholder="mood, e.g. build-up"><button class="small" type="button">✕</button>';
+  row.children[0].value = start; row.children[1].value = mood;
+  row.children[2].onclick = () => row.remove();
+  $("sections").appendChild(row);
+}
+$("addSection").onclick = () => addSection();
+
+function headers(extra = {}) {
+  const h = { ...extra };
+  const t = $("token").value.trim();
+  if (t) h["Authorization"] = "Bearer " + t;
+  return h;
+}
+const key = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, opts);
+  let body = null;
+  try { body = await r.json(); } catch (e) {}
+  if (!r.ok) {
+    const e = (body && body.error) || {};
+    const details = e.details && e.details.errors ? " (" + e.details.errors.map(x => (x.field || "") + ": " + (x.message || x.msg || "")).join("; ") + ")" : "";
+    if (r.status === 401) throw new Error("The access token is missing or wrong. Paste the token at the top of the page.");
+    throw new Error((e.code || ("HTTP " + r.status)) + ": " + (e.message || "request failed") + details);
+  }
+  return body;
+}
+
+function setStatus(text, cls = "") { $("status").className = "status " + cls; $("status").textContent = text; }
+function setBar(p) { $("bar").classList.remove("hidden"); $("bar").firstElementChild.style.width = (p || 0) + "%"; }
+
+async function poll(jobId) {
+  for (;;) {
+    const s = await api("/api/v1/jobs/" + jobId, { headers: headers() });
+    setBar(s.progress);
+    if (s.status === "succeeded") return s;
+    if (s.status === "failed") throw new Error((s.error && (s.error.code + ": " + s.error.message)) || "job failed");
+    setStatus((s.status === "queued" ? "Waiting in the queue…" : "Writing and rendering: " + (s.stage || s.status)) + " (" + (s.progress || 0) + "%)");
+    await new Promise(r => setTimeout(r, 1200));
+  }
+}
+
+let current = null;
+
+async function generate() {
+  $("go").disabled = true;
+  try {
+    const body = { prompt: $("prompt").value.trim(), duration_s: parseFloat($("duration").value), loopable: $("loop").value === "true" };
+    if ($("seed").value !== "") body.seed = parseInt($("seed").value, 10);
+    const secs = [...$("sections").children].map(r => ({ start_s: parseFloat(r.children[0].value), mood: r.children[1].value.trim() }))
+      .filter(s => !isNaN(s.start_s) && s.mood);
+    if (secs.length) body.sections = secs;
+    const f = $("narration").files[0];
+    if (f) {
+      setStatus("Uploading the voiceover…");
+      const fd = new FormData(); fd.append("file", f);
+      const up = await api("/api/v1/uploads", { method: "POST", headers: headers({ "Idempotency-Key": key() }), body: fd });
+      body.narration_url = up.narration_url;
+    }
+    setStatus("Sending the request…");
+    const job = await api("/api/v1/music/jobs", { method: "POST", headers: headers({ "Content-Type": "application/json", "Idempotency-Key": key() }), body: JSON.stringify(body) });
+    const done = await poll(job.job_id);
+    show(done);
+    setStatus("Ready (job " + done.job_id + "). Press play below.", "");
+  } catch (e) {
+    setStatus(e.message, "err");
+  } finally {
+    $("go").disabled = false;
+  }
+}
+$("go").onclick = generate;
+
+function show(s) {
+  current = s;
+  const files = s.result.files || {};
+  const sum = s.result.summary || {};
+  const m = sum.measured || {};
+  $("result").classList.remove("hidden");
+  $("mix").src = files["mix.mp3"] || files["mix.wav"];
+  if (files["mix_ducked.wav"]) { $("duckedWrap").classList.remove("hidden"); $("ducked").src = files["mix_ducked.wav"]; }
+  else $("duckedWrap").classList.add("hidden");
+
+  $("warnings").innerHTML = "";
+  for (const w of (s.warnings || [])) {
+    const d = document.createElement("div"); d.className = "warn"; d.textContent = "⚠ " + w.message; $("warnings").appendChild(d);
+  }
+  const stats = [
+    [sum.style, "style"], [(sum.tempo_bpm || "") + " BPM", "tempo"], [sum.key, "key"],
+    [(m.duration_s) + " s", "length"], [m.lufs + " LUFS", "loudness"], [m.true_peak_dbtp + " dBTP", "true peak"],
+    [m.stem_sum_residual_db + " dB", "stems vs mix (lower is better)"], [((sum.timings_s || {}).total_s || "") + " s", "time to make"],
+  ];
+  $("stats").innerHTML = stats.map(([v, k]) => `<div class="stat"><b>${v ?? "–"}</b><span>${k}</span></div>`).join("");
+
+  $("stems").innerHTML = "";
+  for (const name of Object.keys(files).filter(n => n.startsWith("stems/")).sort()) {
+    const stem = name.slice(6, -4);
+    const row = document.createElement("div"); row.className = "stem";
+    row.innerHTML = `<div class="name">${stem}</div><audio controls preload="none" src="${files[name]}"></audio><button class="small" type="button">New take</button>`;
+    row.querySelector("button").onclick = () => regenerate(stem, row.querySelector("button"));
+    $("stems").appendChild(row);
+  }
+  const L = [["mix.wav", "Mix WAV"], ["music_manifest.json", "Manifest"], ["composition.mid", "MIDI"]];
+  $("links").innerHTML = L.filter(([f]) => files[f]).map(([f, t]) => `<a href="${files[f]}" target="_blank" rel="noopener">${t}</a>`).join("");
+}
+
+async function regenerate(stem, btn) {
+  if (!current) return;
+  btn.disabled = true;
+  try {
+    setStatus("Writing a new " + stem + " part…");
+    const job = await api(`/api/v1/music/jobs/${current.job_id}/regenerate`, { method: "POST",
+      headers: headers({ "Content-Type": "application/json", "Idempotency-Key": key() }),
+      body: JSON.stringify({ stem, stem_seed: Math.floor(Math.random() * 1e9) }) });
+    const done = await poll(job.job_id);
+    show(done);
+    setStatus("New " + stem + " part ready; the other stems are unchanged.");
+  } catch (e) {
+    setStatus(e.message, "err");
+  } finally {
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>

@@ -16,17 +16,34 @@ HOP_S = 0.010
 
 
 def decode_audio(data: bytes, sr: int) -> np.ndarray:
-    """Decode any audio file (wav/mp3/flac/...) to mono float at sr using ffmpeg."""
+    """Decode any audio or video file (wav/mp3/flac/mp4/mov/...) to mono float at sr using ffmpeg.
+
+    The bytes go through a temporary file, not a pipe: MP4/MOV keep their index (moov atom) at the end of the
+    file, and ffmpeg cannot read those from a non-seekable pipe (it returns no samples without an error).
+    """
+    import os
+    import tempfile
+    fd, path = tempfile.mkstemp(prefix="narration-")
     try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
         proc = subprocess.run(
-            ["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", "pipe:0", "-ac", "1", "-ar", str(sr),
+            ["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", path, "-vn", "-ac", "1", "-ar", str(sr),
              "-f", "f32le", "pipe:1"],
-            input=data, capture_output=True, timeout=120, check=True)
+            capture_output=True, timeout=120, check=True)
     except FileNotFoundError as exc:
         raise ValueError("ffmpeg is not installed") from exc
     except subprocess.CalledProcessError as exc:
         raise ValueError(f"narration could not be decoded: {exc.stderr.decode(errors='ignore')[:200]}") from exc
-    return np.frombuffer(proc.stdout, dtype=np.float32).astype(np.float64)
+    finally:
+        try:
+            os.unlink(path)
+        except OSError:
+            pass
+    audio = np.frombuffer(proc.stdout, dtype=np.float32).astype(np.float64)
+    if audio.size == 0:
+        raise ValueError("narration has no audio track")
+    return audio
 
 
 def detect_speech(voice: np.ndarray, sr: int, min_speech_s=0.12, bridge_s=0.30) -> np.ndarray:

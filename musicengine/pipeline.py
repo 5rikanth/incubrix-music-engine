@@ -175,7 +175,11 @@ def run_job(job_id: str, req: dict, settings, storage, progress=lambda p, msg=""
     if req.get("narration_url"):
         progress(85, "ducking under narration")
         td = time.perf_counter()
-        voice = decode_audio(fetch_narration(req["narration_url"], settings, storage), sr)
+        try:
+            voice = decode_audio(fetch_narration(req["narration_url"], settings, storage), sr)
+        except ValueError as exc:
+            raise JobError("NARRATION_UNREADABLE", f"the narration file could not be read as audio: {exc}",
+                           retryable=False) from exc
         ducked, ducking = duck(mix_back, voice, sr, settings.duck_db)
         dd, _ = _wav_roundtrip(ducked, sr)
         files["mix_ducked.wav"] = (dd, "audio/wav")

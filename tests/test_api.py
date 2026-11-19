@@ -187,3 +187,40 @@ def test_openapi_file_matches_service():
     assert on_disk == json.loads(json.dumps(api.app.openapi())), "run: python -m scripts.export_openapi"
     assert on_disk["openapi"].startswith("3.1")
     assert all(p.startswith("/api/v1/") or p in ("/health", "/ready") for p in on_disk["paths"])
+
+
+def test_web_ui_is_served_without_token(env, monkeypatch):
+    monkeypatch.setattr(api.settings, "api_token", "secret")   # the page itself needs no token; its API calls do
+    client = env["client"]
+    assert client.post("/api/v1/music/jobs", json={"prompt": "x", "duration_s": 10}).status_code == 401
+    r = client.get("/ui")
+    assert r.status_code == 200 and "Generate music" in r.text and "/api/v1/music/jobs" in r.text
+
+
+def _upload_job(env, data, name, ctype, key):
+    c = env["client"]
+    up = c.post("/api/v1/uploads", files={"file": (name, data, ctype)}).json()
+    body = {k: v for k, v in {**REQ, "duration_s": 10.0, "sections": None,
+                              "narration_url": up["narration_url"]}.items() if v is not None}
+    jid = submit(c, body, key).json()["job_id"]
+    run_queue(env)
+    return c.get(f"/api/v1/jobs/{jid}").json()
+
+
+def test_video_file_as_narration_is_decoded(env, tmp_path):
+    """MP4 keeps its index at the end; it must be decoded from a file, not a pipe (regression, 19 Nov)."""
+    import subprocess
+    sr = 48000
+    wav = tmp_path / "vo.wav"
+    sf.write(wav, speechlike(sr), sr)
+    mp4 = tmp_path / "vo.mp4"
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=black:s=64x64:d=10",
+                    "-i", str(wav), "-shortest", "-c:v", "libx264", "-c:a", "aac", str(mp4)], check=True)
+    j = _upload_job(env, mp4.read_bytes(), "vo.mp4", "video/mp4", "duck-mp4")
+    assert j["status"] == "succeeded", j
+    assert "NO_SPEECH_DETECTED" not in [w["code"] for w in j["warnings"]]
+
+
+def test_unreadable_narration_fails_clearly(env):
+    j = _upload_job(env, b"this is not audio", "vo.wav", "audio/wav", "duck-bad")
+    assert j["status"] == "failed" and j["error"]["code"] == "NARRATION_UNREADABLE", j

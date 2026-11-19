@@ -114,6 +114,6 @@ No audio from existing music is used anywhere. Every note is written by the comp
 | Determinism, regenerate one stem, ducking | `results/local-2026-11-18/evidence.json` (from `scripts/evidence.py`) |
 | Full service logs (JSON, with job_id and correlation_id) | `results/local-2026-11-18/service_logs.jsonl` |
 | Live demo run (same 25 inputs against the public URL, 19 Nov) | `results/live-2026-11-19/` (made by `deploy/live_run.sh`) |
-| Test suite (33 tests) | `tests/`; run `docker compose run --rm tests` |
+| Test suite (36 tests) | `tests/`; run `docker compose run --rm tests` |
 | WAV mixes and stems | not committed (about 1 GB); regenerate any case from its `request.json` with the batch runner, locally or on the live demo (the same request and seed give the same mix, `evidence.json`) |
 | Problems found and fixed | `AI_USE.md` |

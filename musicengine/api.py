@@ -12,7 +12,7 @@ import uuid
 
 from fastapi import Depends, FastAPI, File, Header, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .config import get_settings
@@ -44,6 +44,7 @@ ERRORS = {  # code -> (http status, retryable, meaning) ; listed in README
     "NARRATION_FETCH_FAILED": (None, True, "The narration URL could not be downloaded."),
     "NARRATION_URL_INVALID": (None, False, "narration_url is not http(s) or upload://."),
     "NARRATION_TOO_LARGE": (None, False, "The narration file is larger than the limit."),
+    "NARRATION_UNREADABLE": (None, False, "The narration file has no readable audio (not an audio or video file)."),
     "SOURCE_JOB_NOT_READY": (None, False, "Regenerate: the source job has not succeeded."),
     "CLIPPING_DETECTED": (None, False, "Safety check: the mix would clip."),
 }
@@ -88,7 +89,7 @@ def storage():
 
 
 # --------------------------------------------------------------------------- middleware
-OPEN_PATHS = ("/health", "/ready", "/docs", "/openapi.json", "/redoc", "/files/")
+OPEN_PATHS = ("/health", "/ready", "/docs", "/openapi.json", "/redoc", "/files/", "/ui")
 
 
 @app.middleware("http")
@@ -286,7 +287,17 @@ def local_file(key: str):
 
 @app.get("/", include_in_schema=False)
 def root():
-    return {"service": "incubrix-music-engine", "docs": "/docs", "health": "/health"}
+    return {"service": "incubrix-music-engine", "ui": "/ui", "docs": "/docs", "health": "/health"}
+
+
+UI_FILE = os.path.join(os.path.dirname(__file__), "static", "ui.html")
+
+
+@app.get("/ui", include_in_schema=False)
+def ui():
+    """A one-page web UI for trying the engine; it calls the same /api/v1 routes with the user's token."""
+    with open(UI_FILE, encoding="utf-8") as f:
+        return HTMLResponse(f.read())
 
 
 # --------------------------------------------------------------------------- OpenAPI: declare the bearer token
