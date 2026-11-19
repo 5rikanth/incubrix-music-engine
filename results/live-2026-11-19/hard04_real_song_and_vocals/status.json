@@ -1,0 +1,64 @@
+{
+ "job_id": "8418dfa381da4248b3212505a00f975f",
+ "kind": "music",
+ "status": "succeeded",
+ "progress": 100,
+ "stage": "done",
+ "created_at": "2026-11-19T07:37:12.255+00:00",
+ "started_at": "2026-11-19T07:38:42.032+00:00",
+ "finished_at": "2026-11-19T07:38:52.298+00:00",
+ "attempts": 1,
+ "warnings": [
+  {
+   "code": "VOCALS_NOT_SUPPORTED",
+   "message": "This engine produces instrumental music only; the request for vocals was ignored."
+  },
+  {
+   "code": "REFERENCE_NOT_COPIED",
+   "message": "The prompt names an existing work or artist (ed sheeran). Only the broad genre and mood are used; no melody, lyrics, chord sequence, arrangement or sound of that work is reproduced."
+  },
+  {
+   "code": "STYLE_DEFAULTED",
+   "message": "No recognisable genre or mood words; used the default 'corporate' style."
+  }
+ ],
+ "result": {
+  "files": {
+   "stems/harmony.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/8418dfa381da4248b3212505a00f975f/stems/harmony.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073852Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=3ef0f5c25505c555fcb00b7c82f01133ef7fa81b4a04417154c98121b532e32d",
+   "stems/bass.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/8418dfa381da4248b3212505a00f975f/stems/bass.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073852Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=e6cfff9e16e6f35e06dd0ba5c0dd4c4f1a0649461b994da20e9bc4e603d4a336",
+   "stems/melody.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/8418dfa381da4248b3212505a00f975f/stems/melody.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073852Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=8baa401b76e1220275df985497a3b6b23dedbbd57fad9012da014714f9f9c1ad",
+   "stems/drums.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/8418dfa381da4248b3212505a00f975f/stems/drums.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073852Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=2607b335875b79c9b58fe88656dc604417c0581d4b6acd39dcd70192322bffe0",
+   "mix.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/8418dfa381da4248b3212505a00f975f/mix.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073852Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=a0187635a9549642e0ee0e5cc9acaf1fedee6607f70a89775a2be3957f585edb",
+   "mix.mp3": "https://172-198-78-77.sslip.io/music-outputs/jobs/8418dfa381da4248b3212505a00f975f/mix.mp3?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073852Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=520371441a4021de4b0572bffb785e40f40c3aaabca300d7847db437c2fee30c",
+   "music_manifest.json": "https://172-198-78-77.sslip.io/music-outputs/jobs/8418dfa381da4248b3212505a00f975f/music_manifest.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073852Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=f3d0b16d46b8d10ff7dcefaef4e1610ab18c381c1b9972d4ec32b0cdf06c182c",
+   "composition.mid": "https://172-198-78-77.sslip.io/music-outputs/jobs/8418dfa381da4248b3212505a00f975f/composition.mid?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073852Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=8e34d46b4eb0128b2410e0ee9261f221506d6d4498e4bd517ad8345b1490bd86"
+  },
+  "manifest_url": "https://172-198-78-77.sslip.io/music-outputs/jobs/8418dfa381da4248b3212505a00f975f/music_manifest.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073852Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=f3d0b16d46b8d10ff7dcefaef4e1610ab18c381c1b9972d4ec32b0cdf06c182c",
+  "stems": [
+   "bass",
+   "drums",
+   "harmony",
+   "melody"
+  ],
+  "summary": {
+   "style": "corporate",
+   "tempo_bpm": 96.0,
+   "key": "G major",
+   "measured": {
+    "duration_s": 30.0,
+    "lufs": -16.0,
+    "true_peak_dbtp": -1.21,
+    "stem_sum_residual_db": -128.3
+   },
+   "timings_s": {
+    "plan_s": 0.001,
+    "compose_s": 0.002,
+    "render_s": 3.595,
+    "master_s": 2.684,
+    "total_s": 9.456
+   },
+   "cost_usd": 0.0
+  }
+ },
+ "error": null
+}

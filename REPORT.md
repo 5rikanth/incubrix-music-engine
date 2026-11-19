@@ -29,7 +29,7 @@ The cost of C is **sound quality**. A General MIDI soundfont sounds like good vi
 
 ## 3. What works: measured numbers
 
-All 25 test inputs were run with the batch runner through the full service. The local run (`results/local-2026-11-18/`) used 2 vCPUs (Intel Xeon, 2.1 GHz) with 2 workers. The same 25 cases also run on the **live demo** (Azure B2als_v2, 2 vCPU AMD, 4 GB) with the same outcomes.
+All 25 test inputs were run with the batch runner through the full service. The local run (`results/local-2026-11-18/`) used 2 vCPUs (Intel Xeon, 2.1 GHz) with 2 workers. The same 25 cases were run again on **19 Nov against the live demo URL** (Azure B2als_v2, 2 vCPU AMD, 4 GB; `results/live-2026-11-19/`): every case had the same status, warnings, tempo and key as the local run; length error 0.000 s, loudness −16.65 to −16.00 LUFS, true peak −1.05 dBTP worst, residual −126.8 dB worst. The evidence script (determinism, regenerate one stem, ducking) gave identical results on the live server.
 
 **Must-have numbers over the 23 cases that produce audio:**
 
@@ -113,7 +113,7 @@ No audio from existing music is used anywhere. Every note is written by the comp
 | Per case: request, status, manifest, MIDI, MP3 mix, logs | `results/local-2026-11-18/<case>/` |
 | Determinism, regenerate one stem, ducking | `results/local-2026-11-18/evidence.json` (from `scripts/evidence.py`) |
 | Full service logs (JSON, with job_id and correlation_id) | `results/local-2026-11-18/service_logs.jsonl` |
-| Live demo runs (same 25 inputs against the public URL) | `results/live-<date>/` (made by `deploy/live_run.sh`) |
+| Live demo run (same 25 inputs against the public URL, 19 Nov) | `results/live-2026-11-19/` (made by `deploy/live_run.sh`) |
 | Test suite (33 tests) | `tests/`; run `docker compose run --rm tests` |
 | WAV mixes and stems | not committed (about 1 GB); regenerate any case from its `request.json` with the batch runner, locally or on the live demo (the same request and seed give the same mix, `evidence.json`) |
 | Problems found and fixed | `AI_USE.md` |

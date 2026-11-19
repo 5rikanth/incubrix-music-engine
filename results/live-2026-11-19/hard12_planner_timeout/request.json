@@ -1,0 +1,8 @@
+{
+ "prompt": "cinematic",
+ "duration_s": 15,
+ "seed": 24,
+ "_headers": {
+  "X-Fault-Inject": "planner_timeout"
+ }
+}

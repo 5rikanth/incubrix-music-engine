@@ -1,0 +1,26 @@
+case,bpm,cost_usd,duration_s,error,job_id,key,length_error_s,lufs,requested_s,status,stem_sum_residual_db,stems,style,total_s,true_peak_dbtp,warnings
+hard13_duration_too_short_4s,,,,VALIDATION_ERROR,,,,,,rejected 422,,,,,,
+core01_cinematic_45s,85.3333,0.0,45.0,,8d7a7997c11740d5aa6300d667628648,D major,0.0,-16.0,45.0,succeeded,-128.2,4,cinematic,9.927,-1.17,
+core02_lofi_60s,64.0,0.0,60.0,,e29542f5000148208413d87b944b3a5b,F major,0.0,-16.0,60.0,succeeded,-128.9,5,lofi,13.024,-1.13,
+core03_corporate_30s,96.0,0.0,30.0,,a55f9e37ec3a4570bb4daeb0d1a876ed,G major,0.0,-16.0,30.0,succeeded,-128.4,4,corporate,5.285,-1.22,
+core04_electronic_40s,132.0,0.0,40.0,,31746aed7a3a42fba8248e46041983c6,A minor,0.0,-16.18,40.0,succeeded,-129.4,4,electronic,10.489,-1.05,
+core05_acoustic_brief_45s,101.3333,0.0,45.0,,324a9a14db094f35bd4e1af0ad07f45e,G major,0.0,-16.0,45.0,succeeded,-127.6,4,acoustic,7.272,-1.22,
+core06_tense_30s,96.0,0.0,30.0,,5d841897e39b4da4b927673e0eb3344e,E minor,0.0,-16.2,30.0,succeeded,-128.5,4,tense,7.594,-1.05,
+core07_playful_20s,120.0,0.0,20.0,,96d7f0f2f68644b38957705aaed3fdc7,C major,0.0,-16.65,20.0,succeeded,-127.7,4,playful,5.368,-1.05,
+core09_hiphop_25s,76.8,0.0,25.0,,f9c81dda2689407886927d5d8befd609,C# minor,0.0,-16.0,25.0,succeeded,-129.3,4,hiphop,4.987,-1.25,
+core08_ambient_90s,58.6667,0.0,90.0,,f0e9c3d1827a4242bab11e9b74950f33,E major,0.0,-16.0,90.0,succeeded,-132.3,3,ambient,26.801,-1.11,
+core11_rock_10s,120.0,0.0,10.0,,5a7ae95a554c4e299e3a65993d98d951,E minor,0.0,-16.0,10.0,succeeded,-126.8,4,rock,2.36,-3.68,
+core12_jazz_35s,123.4286,0.0,35.0,,d71dd10f43cd4843a124ef4f355d5a90,F major,0.0,-16.0,35.0,succeeded,-128.6,4,jazz,7.436,-1.12,
+hard01_very_short_5s,96.0,0.0,5.0,,b26f199601c949c9ad784ff9fdbe880c,G major,0.0,-16.0,5.0,succeeded,-128.2,4,corporate,1.825,-1.15,
+core10_epic_180s,100.0,0.0,180.0,,0ab55c145d194573b4764b5f55179a8d,A minor,0.0,-16.0,180.0,succeeded,-127.9,4,epic,40.613,-1.17,
+hard03_contradictory,96.0,0.0,30.0,,ae0e22440bb349299538f0347aeb33e1,E minor,0.0,-16.0,30.0,succeeded,-128.9,4,tense,9.254,-1.14,PROMPT_CONTRADICTORY
+hard04_real_song_and_vocals,96.0,0.0,30.0,,8418dfa381da4248b3212505a00f975f,G major,0.0,-16.0,30.0,succeeded,-128.3,4,corporate,9.456,-1.21,VOCALS_NOT_SUPPORTED;REFERENCE_NOT_COPIED;STYLE_DEFAULTED
+hard05_sections_too_close_and_after_end,96.0,0.0,20.0,,f96047dc280543439e73de7618be1c71,G major,0.0,-16.0,20.0,succeeded,-128.3,4,corporate,6.567,-1.13,SECTIONS_TOO_CLOSE;SECTION_AFTER_END
+hard06_hindi_prompt,80.0,0.0,30.0,,fabb585144934a3bbe31a6502d418c11,E minor,0.0,-16.0,30.0,succeeded,-128.7,4,tense,12.342,-1.12,PROMPT_LANGUAGE_PARTIAL
+hard07_spanish_prompt,104.0,0.0,30.0,,d2bc839bba8e4eb39bd9fb3389a7af9b,A minor,0.0,-16.0,30.0,succeeded,-128.0,4,epic,8.621,-1.2,PROMPT_LANGUAGE_PARTIAL
+hard08_seamless_loop,75.0,0.0,16.0,,e14041028f5447c093abafa21819b94c,F major,0.0,-16.0,16.0,succeeded,-129.0,5,lofi,8.041,-1.15,
+hard09_fixed_tempo_and_key,128.0,0.0,24.0,,0be25123173443838548f10fcd8af9f3,D major,0.0,-16.0,24.0,succeeded,-128.1,4,acoustic,7.167,-1.17,
+hard10_render_fails_once,96.0,0.0,15.0,,27e10d2a808c4990a9ecce5123936c43,G major,0.0,-16.0,15.0,succeeded,-128.1,4,corporate,5.241,-1.18,RENDER_RETRIED
+hard11_render_fails_always,,,,RENDER_FAILED,33fd4df3e3824845ab90a0a9931cf9c7,,,,,failed,,,,,,
+hard12_planner_timeout,80.0,0.0,15.0,,dd91e0491cd54f5da56c2acc1b684626,D minor,0.0,-16.0,15.0,succeeded,-128.0,4,cinematic,8.531,-1.12,PLANNER_FALLBACK
+hard02_long_300s,72.0,0.0,300.0,,019336d4750d497587da1f48fa44bb67,F major,0.0,-16.0,300.0,succeeded,-129.0,5,lofi,85.865,-1.16,

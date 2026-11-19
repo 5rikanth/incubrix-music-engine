@@ -1,0 +1,56 @@
+{
+ "job_id": "fabb585144934a3bbe31a6502d418c11",
+ "kind": "music",
+ "status": "succeeded",
+ "progress": 100,
+ "stage": "done",
+ "created_at": "2026-11-19T07:37:12.269+00:00",
+ "started_at": "2026-11-19T07:38:59.172+00:00",
+ "finished_at": "2026-11-19T07:39:13.574+00:00",
+ "attempts": 1,
+ "warnings": [
+  {
+   "code": "PROMPT_LANGUAGE_PARTIAL",
+   "message": "Prompt looks like 'hi'. Understood keywords: ['\u0936\u093e\u0902\u0924', '\u0930\u094b\u092e\u093e\u0902\u091a\u0915', '\u0938\u0902\u0917\u0940\u0924', '\u092c\u0922\u093c\u0924\u093e', '\u0927\u0940\u0930\u0947']; unrecognised words were ignored."
+  }
+ ],
+ "result": {
+  "files": {
+   "stems/harmony.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/fabb585144934a3bbe31a6502d418c11/stems/harmony.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073914Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=86019b50a907eb3744d2c5ced66ff55a0442a4817f2cb2d5a58e751dd2ef696f",
+   "stems/bass.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/fabb585144934a3bbe31a6502d418c11/stems/bass.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073914Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=10723cc01af00fb369c14b32ac55a9c30710586ba9722644250daff2bb6ba828",
+   "stems/melody.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/fabb585144934a3bbe31a6502d418c11/stems/melody.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073914Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=bb343ab780da9eef96fbbc52aa50f7afed3da5c563ca96e859d9abb1332f824d",
+   "stems/drums.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/fabb585144934a3bbe31a6502d418c11/stems/drums.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073914Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=25b32b2a1b89d1aed7479eb9a28bd75e10afb82dbca7062b58701aab14521a48",
+   "mix.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/fabb585144934a3bbe31a6502d418c11/mix.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073914Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=33514d3b308b29b75e72dd53ecd43a745f89718f0523107e30da4dce847a02ae",
+   "mix.mp3": "https://172-198-78-77.sslip.io/music-outputs/jobs/fabb585144934a3bbe31a6502d418c11/mix.mp3?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073914Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=f8844687deb5c2c51c821268b1412a2f432b0457c9975b9cedbc2f89537f3e67",
+   "music_manifest.json": "https://172-198-78-77.sslip.io/music-outputs/jobs/fabb585144934a3bbe31a6502d418c11/music_manifest.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073914Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=89bf3fea2b0116af1e558da0529f6d74069115f09259d823ff30bca76d78ebb5",
+   "composition.mid": "https://172-198-78-77.sslip.io/music-outputs/jobs/fabb585144934a3bbe31a6502d418c11/composition.mid?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073914Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=abccfd3430312145d4b7129eee32c5f48fa4ee351a02764d2b977ffb4d86721f"
+  },
+  "manifest_url": "https://172-198-78-77.sslip.io/music-outputs/jobs/fabb585144934a3bbe31a6502d418c11/music_manifest.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073914Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=89bf3fea2b0116af1e558da0529f6d74069115f09259d823ff30bca76d78ebb5",
+  "stems": [
+   "bass",
+   "drums",
+   "harmony",
+   "melody"
+  ],
+  "summary": {
+   "style": "tense",
+   "tempo_bpm": 80.0,
+   "key": "E minor",
+   "measured": {
+    "duration_s": 30.0,
+    "lufs": -16.0,
+    "true_peak_dbtp": -1.12,
+    "stem_sum_residual_db": -128.7
+   },
+   "timings_s": {
+    "plan_s": 0.002,
+    "compose_s": 0.001,
+    "render_s": 4.265,
+    "master_s": 5.483,
+    "total_s": 12.342
+   },
+   "cost_usd": 0.0
+  }
+ },
+ "error": null
+}

@@ -1,0 +1,238 @@
+{
+ "schema_version": "1.0",
+ "job_id": "e14041028f5447c093abafa21819b94c",
+ "created_at": "2026-11-19T07:39:30.696889+00:00",
+ "engine": {
+  "name": "incubrix-music-engine",
+  "version": "0.3.0",
+  "approach": "symbolic (MIDI) composition rendered per instrument"
+ },
+ "ai_generated": true,
+ "label": "AI-generated music (algorithmic composition)",
+ "request": {
+  "prompt": "chill lofi loop",
+  "duration_s": 16.0,
+  "loopable": true,
+  "seed": 20,
+  "output": {
+   "sample_rate": 48000,
+   "target_lufs": -16.0,
+   "formats": [
+    "wav",
+    "mp3"
+   ]
+  }
+ },
+ "seed": 20,
+ "plan": {
+  "style": "lofi",
+  "style_description": "lo-fi hip hop, relaxed, jazzy chords, dusty and steady",
+  "language": "en",
+  "planner": {
+   "provider": "rules",
+   "model": "rules-v1",
+   "hints": {}
+  }
+ },
+ "music": {
+  "tempo_bpm": 75.0,
+  "time_signature": "4/4",
+  "key": "F major",
+  "scale": "major",
+  "bar_duration_s": 3.2,
+  "beat_duration_s": 0.8,
+  "end_mode": "loop",
+  "final_hit_s": null,
+  "loopable": true,
+  "beat_times_s": [
+   0.0,
+   0.8,
+   1.6,
+   2.4,
+   3.2,
+   4.0,
+   4.8,
+   5.6,
+   6.4,
+   7.2,
+   8.0,
+   8.8,
+   9.6,
+   10.4,
+   11.2,
+   12.0,
+   12.8,
+   13.6,
+   14.4,
+   15.2,
+   16.0
+  ],
+  "bar_times_s": [
+   0.0,
+   3.2,
+   6.4,
+   9.6,
+   12.8,
+   16.0
+  ]
+ },
+ "sections": [
+  {
+   "mood": "steady",
+   "energy": 1,
+   "requested_start_s": 0.0,
+   "start_s": 0.0,
+   "snap_error_s": 0.0,
+   "on_beat": true,
+   "active_stems": [
+    "harmony",
+    "bass",
+    "melody",
+    "drums"
+   ]
+  }
+ ],
+ "stems": [
+  {
+   "name": "harmony",
+   "file": "stems/harmony.wav",
+   "gain": 0.2803302450464242,
+   "gain_db": -11.047,
+   "instrument": "Electric Piano 1",
+   "gm_program": 4,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "bass",
+   "file": "stems/bass.wav",
+   "gain": 0.32150427898821904,
+   "gain_db": -9.856,
+   "instrument": "Acoustic Bass",
+   "gm_program": 32,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "melody",
+   "file": "stems/melody.wav",
+   "gain": 0.21057458796803635,
+   "gain_db": -13.532,
+   "instrument": "Vibraphone",
+   "gm_program": 11,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "drums",
+   "file": "stems/drums.wav",
+   "gain": 0.39508338343207183,
+   "gain_db": -8.066,
+   "instrument": "drum kit (GM channel 10)",
+   "gm_program": null,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "texture",
+   "file": "stems/texture.wav",
+   "gain": 0.04825006879065346,
+   "gain_db": -26.33,
+   "instrument": "generated vinyl crackle/hiss",
+   "gm_program": null,
+   "produced_by": "seeded noise generator (no samples)",
+   "stem_seed": 0
+  }
+ ],
+ "mix": {
+  "file": "mix.wav",
+  "formula": "mix = sum(gain_i * stem_i) over all stems, sample by sample",
+  "sample_rate": 48000,
+  "target_lufs": -16.0,
+  "true_peak_ceiling_dbtp": -1.0
+ },
+ "measured": {
+  "duration_s": 16.0,
+  "length_error_s": 0.0,
+  "stem_lengths_ok": true,
+  "lufs": -16.0,
+  "true_peak_dbtp": -1.15,
+  "stem_sum_residual_db": -129.0,
+  "bleed_estimate": {
+   "harmony": 0.0196,
+   "bass": 0.0256,
+   "melody": 0.0047,
+   "drums": 0.0256,
+   "texture": 0.0056
+  },
+  "click_score_at_sections": 0.0,
+  "click_score_at_loop_point": 0.236
+ },
+ "ducking": null,
+ "warnings": [],
+ "timings_s": {
+  "plan_s": 0.001,
+  "compose_s": 0.003,
+  "render_s": 3.235,
+  "master_s": 2.178,
+  "total_s": 8.041
+ },
+ "cost": {
+  "usd": 0.0,
+  "compute_usd": 0.0,
+  "planner_usd": 0.0,
+  "model": "compute_cost_per_hour_usd x job time + planner call"
+ },
+ "rights": {
+  "output_licence": "Original composition generated for the customer; free for commercial use. No samples, loops or recordings of existing music are used.",
+  "components": [
+   {
+    "component": "Composition engine (this repository)",
+    "role": "writes all notes from seeded random motifs over generic chord progressions",
+    "licence": "candidate's own code",
+    "url": ""
+   },
+   {
+    "component": "FluidR3_GM soundfont",
+    "role": "instrument sounds",
+    "licence": "MIT",
+    "url": "https://github.com/FluidSynth/fluidsynth/wiki/SoundFont"
+   },
+   {
+    "component": "FluidSynth",
+    "role": "software synthesiser (dynamically linked library)",
+    "licence": "LGPL-2.1",
+    "url": "https://github.com/FluidSynth/fluidsynth/blob/master/LICENSE"
+   },
+   {
+    "component": "pretty_midi",
+    "role": "MIDI handling",
+    "licence": "MIT",
+    "url": "https://github.com/craffel/pretty-midi/blob/main/LICENSE.txt"
+   },
+   {
+    "component": "pyloudnorm",
+    "role": "ITU-R BS.1770 loudness meter",
+    "licence": "MIT",
+    "url": "https://github.com/csteinmetz1/pyloudnorm/blob/master/LICENSE"
+   },
+   {
+    "component": "FFmpeg (Debian package) with LAME",
+    "role": "MP3 encoding and narration decoding, run as a separate command-line program (not linked)",
+    "licence": "GPL-2.0+ build of FFmpeg; LAME is LGPL-2.0; neither licence applies to the audio it produces",
+    "url": "https://ffmpeg.org/legal.html"
+   }
+  ]
+ },
+ "files": {
+  "stems/harmony.wav": "jobs/e14041028f5447c093abafa21819b94c/stems/harmony.wav",
+  "stems/bass.wav": "jobs/e14041028f5447c093abafa21819b94c/stems/bass.wav",
+  "stems/melody.wav": "jobs/e14041028f5447c093abafa21819b94c/stems/melody.wav",
+  "stems/drums.wav": "jobs/e14041028f5447c093abafa21819b94c/stems/drums.wav",
+  "stems/texture.wav": "jobs/e14041028f5447c093abafa21819b94c/stems/texture.wav",
+  "mix.wav": "jobs/e14041028f5447c093abafa21819b94c/mix.wav",
+  "mix.mp3": "jobs/e14041028f5447c093abafa21819b94c/mix.mp3",
+  "music_manifest.json": "jobs/e14041028f5447c093abafa21819b94c/music_manifest.json",
+  "composition.mid": "jobs/e14041028f5447c093abafa21819b94c/composition.mid"
+ }
+}

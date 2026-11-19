@@ -1,0 +1,56 @@
+{
+ "job_id": "27e10d2a808c4990a9ecce5123936c43",
+ "kind": "music",
+ "status": "succeeded",
+ "progress": 100,
+ "stage": "done",
+ "created_at": "2026-11-19T07:38:01.340+00:00",
+ "started_at": "2026-11-19T07:39:38.653+00:00",
+ "finished_at": "2026-11-19T07:39:44.153+00:00",
+ "attempts": 1,
+ "warnings": [
+  {
+   "code": "RENDER_RETRIED",
+   "message": "Renderer failed on attempt 1 and succeeded on attempt 2."
+  }
+ ],
+ "result": {
+  "files": {
+   "stems/harmony.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/27e10d2a808c4990a9ecce5123936c43/stems/harmony.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073944Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=d6a8d61e54909926fc56bf5038d8a310c59e5b67e4405b55138399d89b71e09f",
+   "stems/bass.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/27e10d2a808c4990a9ecce5123936c43/stems/bass.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073944Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=957fa9507ab125732a0131963141b1d5d1d483a6b016de16302bb846f36b8826",
+   "stems/melody.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/27e10d2a808c4990a9ecce5123936c43/stems/melody.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073944Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=6682b31fad063139520d4d8898ce99abf426d3a33982dc29f5466eb0f5b78d55",
+   "stems/drums.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/27e10d2a808c4990a9ecce5123936c43/stems/drums.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073944Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=07477c88b977f00820b3b3a7c92017a55b28f94807d2376cb1814284ac237751",
+   "mix.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/27e10d2a808c4990a9ecce5123936c43/mix.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073944Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=e0628722ff2800e9677e9d912b8e96b836f3e8733705f11dd5f1370b6c443cc6",
+   "mix.mp3": "https://172-198-78-77.sslip.io/music-outputs/jobs/27e10d2a808c4990a9ecce5123936c43/mix.mp3?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073944Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=9ed90869c8fc5389e48170432cd44fd48ca4124b79bce6d496237ed912d951fe",
+   "music_manifest.json": "https://172-198-78-77.sslip.io/music-outputs/jobs/27e10d2a808c4990a9ecce5123936c43/music_manifest.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073944Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=14443f245d36ee08cf514bf0d94828fbe38ffbf64add9d40fc69175a4c1f761c",
+   "composition.mid": "https://172-198-78-77.sslip.io/music-outputs/jobs/27e10d2a808c4990a9ecce5123936c43/composition.mid?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073944Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=e924ba047aefa6ca50c11564101a20178fa9cff23fa2bb04f9d691bd93439b5f"
+  },
+  "manifest_url": "https://172-198-78-77.sslip.io/music-outputs/jobs/27e10d2a808c4990a9ecce5123936c43/music_manifest.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073944Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=14443f245d36ee08cf514bf0d94828fbe38ffbf64add9d40fc69175a4c1f761c",
+  "stems": [
+   "bass",
+   "drums",
+   "harmony",
+   "melody"
+  ],
+  "summary": {
+   "style": "corporate",
+   "tempo_bpm": 96.0,
+   "key": "G major",
+   "measured": {
+    "duration_s": 15.0,
+    "lufs": -16.0,
+    "true_peak_dbtp": -1.18,
+    "stem_sum_residual_db": -128.1
+   },
+   "timings_s": {
+    "plan_s": 0.001,
+    "compose_s": 0.002,
+    "render_s": 2.332,
+    "master_s": 2.244,
+    "total_s": 5.241
+   },
+   "cost_usd": 0.0
+  }
+ },
+ "error": null
+}

@@ -1,0 +1,53 @@
+{
+ "job_id": "019336d4750d497587da1f48fa44bb67",
+ "kind": "music",
+ "status": "succeeded",
+ "progress": 100,
+ "stage": "done",
+ "created_at": "2026-11-19T07:37:12.237+00:00",
+ "started_at": "2026-11-19T07:38:22.769+00:00",
+ "finished_at": "2026-11-19T07:39:54.130+00:00",
+ "attempts": 1,
+ "warnings": [],
+ "result": {
+  "files": {
+   "stems/harmony.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/019336d4750d497587da1f48fa44bb67/stems/harmony.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073955Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=1d469455160cfb9937cf69cedccb0b1f9675e15353922fb4a86678e0d86dc75d",
+   "stems/bass.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/019336d4750d497587da1f48fa44bb67/stems/bass.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073955Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=bd8d09bf5b32c38ac9efe5eb7c6adae8ef94288317521092143bad0be9a3702d",
+   "stems/melody.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/019336d4750d497587da1f48fa44bb67/stems/melody.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073955Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=2b26cffb63f5e5c5f41ee4cfd75e81ef52d27c773acf5db5891b668e0469fc93",
+   "stems/drums.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/019336d4750d497587da1f48fa44bb67/stems/drums.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073955Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=10c702d8f1ba5994da295f066e79e3132876129b94ec9452eeabc4ec09c8188e",
+   "stems/texture.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/019336d4750d497587da1f48fa44bb67/stems/texture.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073955Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=85837ad2d1e1b87878f4f758726c97dadf02b6dbcba9a094ff73631ab1c4ad3f",
+   "mix.wav": "https://172-198-78-77.sslip.io/music-outputs/jobs/019336d4750d497587da1f48fa44bb67/mix.wav?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073955Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=8f043d3d53407fcf567871ed39dbb5d636d12f3443d7078d086ac71a256f7533",
+   "mix.mp3": "https://172-198-78-77.sslip.io/music-outputs/jobs/019336d4750d497587da1f48fa44bb67/mix.mp3?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073955Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=3d5d4f36f7b7b3a29c7cf0711c4f79f9be181535a5b7cb0c180e03a74f56538f",
+   "music_manifest.json": "https://172-198-78-77.sslip.io/music-outputs/jobs/019336d4750d497587da1f48fa44bb67/music_manifest.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073955Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=60e4827373f00a4f082628e3a3d66f0f3b3973356001fd90689046e88269739a",
+   "composition.mid": "https://172-198-78-77.sslip.io/music-outputs/jobs/019336d4750d497587da1f48fa44bb67/composition.mid?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073955Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=ad7eab9077e29439e867af448c14850ba08330b85506148d31e93e56263c6435"
+  },
+  "manifest_url": "https://172-198-78-77.sslip.io/music-outputs/jobs/019336d4750d497587da1f48fa44bb67/music_manifest.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=56d3317fa23dd8feba9ef0bf%2F20261119%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261119T073955Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=60e4827373f00a4f082628e3a3d66f0f3b3973356001fd90689046e88269739a",
+  "stems": [
+   "bass",
+   "drums",
+   "harmony",
+   "melody",
+   "texture"
+  ],
+  "summary": {
+   "style": "lofi",
+   "tempo_bpm": 72.0,
+   "key": "F major",
+   "measured": {
+    "duration_s": 300.0,
+    "lufs": -16.0,
+    "true_peak_dbtp": -1.16,
+    "stem_sum_residual_db": -129.0
+   },
+   "timings_s": {
+    "plan_s": 0.001,
+    "compose_s": 0.015,
+    "render_s": 10.367,
+    "master_s": 64.002,
+    "total_s": 85.865
+   },
+   "cost_usd": 0.0
+  }
+ },
+ "error": null
+}

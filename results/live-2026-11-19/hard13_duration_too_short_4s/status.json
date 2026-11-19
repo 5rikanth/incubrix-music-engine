@@ -1,0 +1,15 @@
+{
+ "error": {
+  "code": "VALIDATION_ERROR",
+  "message": "The request is invalid.",
+  "retryable": false,
+  "details": {
+   "errors": [
+    {
+     "field": "duration_s",
+     "problem": "Input should be greater than or equal to 5"
+    }
+   ]
+  }
+ }
+}

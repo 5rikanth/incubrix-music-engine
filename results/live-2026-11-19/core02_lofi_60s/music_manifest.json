@@ -1,0 +1,293 @@
+{
+ "schema_version": "1.0",
+ "job_id": "e29542f5000148208413d87b944b3a5b",
+ "created_at": "2026-11-19T07:37:25.126752+00:00",
+ "engine": {
+  "name": "incubrix-music-engine",
+  "version": "0.3.0",
+  "approach": "symbolic (MIDI) composition rendered per instrument"
+ },
+ "ai_generated": true,
+ "label": "AI-generated music (algorithmic composition)",
+ "request": {
+  "prompt": "relaxed lo-fi hip hop for a study vlog, steady and dusty",
+  "duration_s": 60.0,
+  "loopable": false,
+  "seed": 2,
+  "output": {
+   "sample_rate": 48000,
+   "target_lufs": -16.0,
+   "formats": [
+    "wav",
+    "mp3"
+   ]
+  }
+ },
+ "seed": 2,
+ "plan": {
+  "style": "lofi",
+  "style_description": "lo-fi hip hop, relaxed, jazzy chords, dusty and steady",
+  "language": "en",
+  "planner": {
+   "provider": "rules",
+   "model": "rules-v1",
+   "hints": {}
+  }
+ },
+ "music": {
+  "tempo_bpm": 64.0,
+  "time_signature": "4/4",
+  "key": "F major",
+  "scale": "major",
+  "bar_duration_s": 3.75,
+  "beat_duration_s": 0.9375,
+  "end_mode": "exact",
+  "final_hit_s": 56.25,
+  "loopable": false,
+  "beat_times_s": [
+   0.0,
+   0.9375,
+   1.875,
+   2.8125,
+   3.75,
+   4.6875,
+   5.625,
+   6.5625,
+   7.5,
+   8.4375,
+   9.375,
+   10.3125,
+   11.25,
+   12.1875,
+   13.125,
+   14.0625,
+   15.0,
+   15.9375,
+   16.875,
+   17.8125,
+   18.75,
+   19.6875,
+   20.625,
+   21.5625,
+   22.5,
+   23.4375,
+   24.375,
+   25.3125,
+   26.25,
+   27.1875,
+   28.125,
+   29.0625,
+   30.0,
+   30.9375,
+   31.875,
+   32.8125,
+   33.75,
+   34.6875,
+   35.625,
+   36.5625,
+   37.5,
+   38.4375,
+   39.375,
+   40.3125,
+   41.25,
+   42.1875,
+   43.125,
+   44.0625,
+   45.0,
+   45.9375,
+   46.875,
+   47.8125,
+   48.75,
+   49.6875,
+   50.625,
+   51.5625,
+   52.5,
+   53.4375,
+   54.375,
+   55.3125,
+   56.25,
+   57.1875,
+   58.125,
+   59.0625,
+   60.0
+  ],
+  "bar_times_s": [
+   0.0,
+   3.75,
+   7.5,
+   11.25,
+   15.0,
+   18.75,
+   22.5,
+   26.25,
+   30.0,
+   33.75,
+   37.5,
+   41.25,
+   45.0,
+   48.75,
+   52.5,
+   56.25,
+   60.0
+  ]
+ },
+ "sections": [
+  {
+   "mood": "steady",
+   "energy": 1,
+   "requested_start_s": 0.0,
+   "start_s": 0.0,
+   "snap_error_s": 0.0,
+   "on_beat": true,
+   "active_stems": [
+    "harmony",
+    "bass",
+    "melody",
+    "drums"
+   ]
+  }
+ ],
+ "stems": [
+  {
+   "name": "harmony",
+   "file": "stems/harmony.wav",
+   "gain": 0.25815363449305134,
+   "gain_db": -11.762,
+   "instrument": "Electric Piano 1",
+   "gm_program": 4,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "bass",
+   "file": "stems/bass.wav",
+   "gain": 0.29927464620827127,
+   "gain_db": -10.479,
+   "instrument": "Acoustic Bass",
+   "gm_program": 32,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "melody",
+   "file": "stems/melody.wav",
+   "gain": 0.19526359397905058,
+   "gain_db": -14.188,
+   "instrument": "Vibraphone",
+   "gm_program": 11,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "drums",
+   "file": "stems/drums.wav",
+   "gain": 0.37075490755734825,
+   "gain_db": -8.618,
+   "instrument": "drum kit (GM channel 10)",
+   "gm_program": null,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "texture",
+   "file": "stems/texture.wav",
+   "gain": 0.04487799897018105,
+   "gain_db": -26.959,
+   "instrument": "generated vinyl crackle/hiss",
+   "gm_program": null,
+   "produced_by": "seeded noise generator (no samples)",
+   "stem_seed": 0
+  }
+ ],
+ "mix": {
+  "file": "mix.wav",
+  "formula": "mix = sum(gain_i * stem_i) over all stems, sample by sample",
+  "sample_rate": 48000,
+  "target_lufs": -16.0,
+  "true_peak_ceiling_dbtp": -1.0
+ },
+ "measured": {
+  "duration_s": 60.0,
+  "length_error_s": 0.0,
+  "stem_lengths_ok": true,
+  "lufs": -16.0,
+  "true_peak_dbtp": -1.13,
+  "stem_sum_residual_db": -128.9,
+  "bleed_estimate": {
+   "harmony": 0.0035,
+   "bass": 0.0112,
+   "melody": 0.004,
+   "drums": 0.0112,
+   "texture": 0.004
+  },
+  "click_score_at_sections": 0.0,
+  "click_score_at_loop_point": null
+ },
+ "ducking": null,
+ "warnings": [],
+ "timings_s": {
+  "plan_s": 0.013,
+  "compose_s": 0.008,
+  "render_s": 2.779,
+  "master_s": 8.324,
+  "total_s": 13.024
+ },
+ "cost": {
+  "usd": 0.0,
+  "compute_usd": 0.0,
+  "planner_usd": 0.0,
+  "model": "compute_cost_per_hour_usd x job time + planner call"
+ },
+ "rights": {
+  "output_licence": "Original composition generated for the customer; free for commercial use. No samples, loops or recordings of existing music are used.",
+  "components": [
+   {
+    "component": "Composition engine (this repository)",
+    "role": "writes all notes from seeded random motifs over generic chord progressions",
+    "licence": "candidate's own code",
+    "url": ""
+   },
+   {
+    "component": "FluidR3_GM soundfont",
+    "role": "instrument sounds",
+    "licence": "MIT",
+    "url": "https://github.com/FluidSynth/fluidsynth/wiki/SoundFont"
+   },
+   {
+    "component": "FluidSynth",
+    "role": "software synthesiser (dynamically linked library)",
+    "licence": "LGPL-2.1",
+    "url": "https://github.com/FluidSynth/fluidsynth/blob/master/LICENSE"
+   },
+   {
+    "component": "pretty_midi",
+    "role": "MIDI handling",
+    "licence": "MIT",
+    "url": "https://github.com/craffel/pretty-midi/blob/main/LICENSE.txt"
+   },
+   {
+    "component": "pyloudnorm",
+    "role": "ITU-R BS.1770 loudness meter",
+    "licence": "MIT",
+    "url": "https://github.com/csteinmetz1/pyloudnorm/blob/master/LICENSE"
+   },
+   {
+    "component": "FFmpeg (Debian package) with LAME",
+    "role": "MP3 encoding and narration decoding, run as a separate command-line program (not linked)",
+    "licence": "GPL-2.0+ build of FFmpeg; LAME is LGPL-2.0; neither licence applies to the audio it produces",
+    "url": "https://ffmpeg.org/legal.html"
+   }
+  ]
+ },
+ "files": {
+  "stems/harmony.wav": "jobs/e29542f5000148208413d87b944b3a5b/stems/harmony.wav",
+  "stems/bass.wav": "jobs/e29542f5000148208413d87b944b3a5b/stems/bass.wav",
+  "stems/melody.wav": "jobs/e29542f5000148208413d87b944b3a5b/stems/melody.wav",
+  "stems/drums.wav": "jobs/e29542f5000148208413d87b944b3a5b/stems/drums.wav",
+  "stems/texture.wav": "jobs/e29542f5000148208413d87b944b3a5b/stems/texture.wav",
+  "mix.wav": "jobs/e29542f5000148208413d87b944b3a5b/mix.wav",
+  "mix.mp3": "jobs/e29542f5000148208413d87b944b3a5b/mix.mp3",
+  "music_manifest.json": "jobs/e29542f5000148208413d87b944b3a5b/music_manifest.json",
+  "composition.mid": "jobs/e29542f5000148208413d87b944b3a5b/composition.mid"
+ }
+}

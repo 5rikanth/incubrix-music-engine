@@ -1,0 +1,298 @@
+{
+ "schema_version": "1.0",
+ "job_id": "f0e9c3d1827a4242bab11e9b74950f33",
+ "created_at": "2026-11-19T07:38:09.321746+00:00",
+ "engine": {
+  "name": "incubrix-music-engine",
+  "version": "0.3.0",
+  "approach": "symbolic (MIDI) composition rendered per instrument"
+ },
+ "ai_generated": true,
+ "label": "AI-generated music (algorithmic composition)",
+ "request": {
+  "prompt": "calm ambient meditation background, slow and peaceful",
+  "duration_s": 90.0,
+  "loopable": false,
+  "seed": 8,
+  "output": {
+   "sample_rate": 48000,
+   "target_lufs": -16.0,
+   "formats": [
+    "wav",
+    "mp3"
+   ]
+  }
+ },
+ "seed": 8,
+ "plan": {
+  "style": "ambient",
+  "style_description": "ambient, atmospheric, slow evolving pads, meditative",
+  "language": "en",
+  "planner": {
+   "provider": "rules",
+   "model": "rules-v1",
+   "hints": {}
+  }
+ },
+ "music": {
+  "tempo_bpm": 58.6667,
+  "time_signature": "4/4",
+  "key": "E major",
+  "scale": "major",
+  "bar_duration_s": 4.090909,
+  "beat_duration_s": 1.022727,
+  "end_mode": "exact",
+  "final_hit_s": 85.9091,
+  "loopable": false,
+  "beat_times_s": [
+   0.0,
+   1.0227,
+   2.0455,
+   3.0682,
+   4.0909,
+   5.1136,
+   6.1364,
+   7.1591,
+   8.1818,
+   9.2045,
+   10.2273,
+   11.25,
+   12.2727,
+   13.2955,
+   14.3182,
+   15.3409,
+   16.3636,
+   17.3864,
+   18.4091,
+   19.4318,
+   20.4545,
+   21.4773,
+   22.5,
+   23.5227,
+   24.5455,
+   25.5682,
+   26.5909,
+   27.6136,
+   28.6364,
+   29.6591,
+   30.6818,
+   31.7045,
+   32.7273,
+   33.75,
+   34.7727,
+   35.7955,
+   36.8182,
+   37.8409,
+   38.8636,
+   39.8864,
+   40.9091,
+   41.9318,
+   42.9545,
+   43.9773,
+   45.0,
+   46.0227,
+   47.0455,
+   48.0682,
+   49.0909,
+   50.1136,
+   51.1364,
+   52.1591,
+   53.1818,
+   54.2045,
+   55.2273,
+   56.25,
+   57.2727,
+   58.2955,
+   59.3182,
+   60.3409,
+   61.3636,
+   62.3864,
+   63.4091,
+   64.4318,
+   65.4545,
+   66.4773,
+   67.5,
+   68.5227,
+   69.5455,
+   70.5682,
+   71.5909,
+   72.6136,
+   73.6364,
+   74.6591,
+   75.6818,
+   76.7045,
+   77.7273,
+   78.75,
+   79.7727,
+   80.7955,
+   81.8182,
+   82.8409,
+   83.8636,
+   84.8864,
+   85.9091,
+   86.9318,
+   87.9545,
+   88.9773,
+   90.0
+  ],
+  "bar_times_s": [
+   0.0,
+   4.0909,
+   8.1818,
+   12.2727,
+   16.3636,
+   20.4545,
+   24.5455,
+   28.6364,
+   32.7273,
+   36.8182,
+   40.9091,
+   45.0,
+   49.0909,
+   53.1818,
+   57.2727,
+   61.3636,
+   65.4545,
+   69.5455,
+   73.6364,
+   77.7273,
+   81.8182,
+   85.9091,
+   90.0
+  ]
+ },
+ "sections": [
+  {
+   "mood": "steady",
+   "energy": 1,
+   "requested_start_s": 0.0,
+   "start_s": 0.0,
+   "snap_error_s": 0.0,
+   "on_beat": true,
+   "active_stems": [
+    "harmony",
+    "bass",
+    "melody"
+   ]
+  }
+ ],
+ "stems": [
+  {
+   "name": "harmony",
+   "file": "stems/harmony.wav",
+   "gain": 0.3968726988934291,
+   "gain_db": -8.027,
+   "instrument": "Pad 2 (warm)",
+   "gm_program": 89,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "bass",
+   "file": "stems/bass.wav",
+   "gain": 0.3472636115320705,
+   "gain_db": -9.187,
+   "instrument": "Fretless Bass",
+   "gm_program": 35,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "melody",
+   "file": "stems/melody.wav",
+   "gain": 0.24804543680688082,
+   "gain_db": -12.109,
+   "instrument": "Celesta",
+   "gm_program": 8,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  }
+ ],
+ "mix": {
+  "file": "mix.wav",
+  "formula": "mix = sum(gain_i * stem_i) over all stems, sample by sample",
+  "sample_rate": 48000,
+  "target_lufs": -16.0,
+  "true_peak_ceiling_dbtp": -1.0
+ },
+ "measured": {
+  "duration_s": 90.0,
+  "length_error_s": 0.0,
+  "stem_lengths_ok": true,
+  "lufs": -16.0,
+  "true_peak_dbtp": -1.11,
+  "stem_sum_residual_db": -132.3,
+  "bleed_estimate": {
+   "harmony": 0.0027,
+   "bass": 0.0182,
+   "melody": 0.0182
+  },
+  "click_score_at_sections": 0.0,
+  "click_score_at_loop_point": null
+ },
+ "ducking": null,
+ "warnings": [],
+ "timings_s": {
+  "plan_s": 0.001,
+  "compose_s": 0.001,
+  "render_s": 3.298,
+  "master_s": 18.32,
+  "total_s": 26.801
+ },
+ "cost": {
+  "usd": 0.0,
+  "compute_usd": 0.0,
+  "planner_usd": 0.0,
+  "model": "compute_cost_per_hour_usd x job time + planner call"
+ },
+ "rights": {
+  "output_licence": "Original composition generated for the customer; free for commercial use. No samples, loops or recordings of existing music are used.",
+  "components": [
+   {
+    "component": "Composition engine (this repository)",
+    "role": "writes all notes from seeded random motifs over generic chord progressions",
+    "licence": "candidate's own code",
+    "url": ""
+   },
+   {
+    "component": "FluidR3_GM soundfont",
+    "role": "instrument sounds",
+    "licence": "MIT",
+    "url": "https://github.com/FluidSynth/fluidsynth/wiki/SoundFont"
+   },
+   {
+    "component": "FluidSynth",
+    "role": "software synthesiser (dynamically linked library)",
+    "licence": "LGPL-2.1",
+    "url": "https://github.com/FluidSynth/fluidsynth/blob/master/LICENSE"
+   },
+   {
+    "component": "pretty_midi",
+    "role": "MIDI handling",
+    "licence": "MIT",
+    "url": "https://github.com/craffel/pretty-midi/blob/main/LICENSE.txt"
+   },
+   {
+    "component": "pyloudnorm",
+    "role": "ITU-R BS.1770 loudness meter",
+    "licence": "MIT",
+    "url": "https://github.com/csteinmetz1/pyloudnorm/blob/master/LICENSE"
+   },
+   {
+    "component": "FFmpeg (Debian package) with LAME",
+    "role": "MP3 encoding and narration decoding, run as a separate command-line program (not linked)",
+    "licence": "GPL-2.0+ build of FFmpeg; LAME is LGPL-2.0; neither licence applies to the audio it produces",
+    "url": "https://ffmpeg.org/legal.html"
+   }
+  ]
+ },
+ "files": {
+  "stems/harmony.wav": "jobs/f0e9c3d1827a4242bab11e9b74950f33/stems/harmony.wav",
+  "stems/bass.wav": "jobs/f0e9c3d1827a4242bab11e9b74950f33/stems/bass.wav",
+  "stems/melody.wav": "jobs/f0e9c3d1827a4242bab11e9b74950f33/stems/melody.wav",
+  "mix.wav": "jobs/f0e9c3d1827a4242bab11e9b74950f33/mix.wav",
+  "mix.mp3": "jobs/f0e9c3d1827a4242bab11e9b74950f33/mix.mp3",
+  "music_manifest.json": "jobs/f0e9c3d1827a4242bab11e9b74950f33/music_manifest.json",
+  "composition.mid": "jobs/f0e9c3d1827a4242bab11e9b74950f33/composition.mid"
+ }
+}

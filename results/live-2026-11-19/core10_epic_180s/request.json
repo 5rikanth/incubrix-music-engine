@@ -1,0 +1,23 @@
+{
+ "prompt": "epic trailer music, heroic and triumphant",
+ "duration_s": 180,
+ "seed": 10,
+ "sections": [
+  {
+   "start_s": 0,
+   "mood": "quiet intro"
+  },
+  {
+   "start_s": 40,
+   "mood": "build"
+  },
+  {
+   "start_s": 90,
+   "mood": "big chorus"
+  },
+  {
+   "start_s": 140,
+   "mood": "climax"
+  }
+ ]
+}

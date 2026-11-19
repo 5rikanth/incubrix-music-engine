@@ -1,0 +1,278 @@
+{
+ "schema_version": "1.0",
+ "job_id": "96d7f0f2f68644b38957705aaed3fdc7",
+ "created_at": "2026-11-19T07:37:42.238902+00:00",
+ "engine": {
+  "name": "incubrix-music-engine",
+  "version": "0.3.0",
+  "approach": "symbolic (MIDI) composition rendered per instrument"
+ },
+ "ai_generated": true,
+ "label": "AI-generated music (algorithmic composition)",
+ "request": {
+  "prompt": "quirky playful music for a cartoon cooking short",
+  "duration_s": 20.0,
+  "loopable": false,
+  "seed": 7,
+  "output": {
+   "sample_rate": 48000,
+   "target_lufs": -16.0,
+   "formats": [
+    "wav",
+    "mp3"
+   ]
+  }
+ },
+ "seed": 7,
+ "plan": {
+  "style": "playful",
+  "style_description": "quirky, bouncy, light-hearted, pizzicato and xylophone",
+  "language": "en",
+  "planner": {
+   "provider": "rules",
+   "model": "rules-v1",
+   "hints": {}
+  }
+ },
+ "music": {
+  "tempo_bpm": 120.0,
+  "time_signature": "4/4",
+  "key": "C major",
+  "scale": "major",
+  "bar_duration_s": 2.0,
+  "beat_duration_s": 0.5,
+  "end_mode": "exact",
+  "final_hit_s": 18.0,
+  "loopable": false,
+  "beat_times_s": [
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0,
+   5.5,
+   6.0,
+   6.5,
+   7.0,
+   7.5,
+   8.0,
+   8.5,
+   9.0,
+   9.5,
+   10.0,
+   10.5,
+   11.0,
+   11.5,
+   12.0,
+   12.5,
+   13.0,
+   13.5,
+   14.0,
+   14.5,
+   15.0,
+   15.5,
+   16.0,
+   16.5,
+   17.0,
+   17.5,
+   18.0,
+   18.5,
+   19.0,
+   19.5,
+   20.0
+  ],
+  "bar_times_s": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0,
+   10.0,
+   12.0,
+   14.0,
+   16.0,
+   18.0,
+   20.0
+  ]
+ },
+ "sections": [
+  {
+   "mood": "intro",
+   "energy": 0,
+   "requested_start_s": 0.0,
+   "start_s": 0.0,
+   "snap_error_s": 0.0,
+   "on_beat": true,
+   "active_stems": [
+    "harmony",
+    "bass",
+    "drums"
+   ]
+  },
+  {
+   "mood": "main",
+   "energy": 1,
+   "requested_start_s": 4.0,
+   "start_s": 4.0,
+   "snap_error_s": 0.0,
+   "on_beat": true,
+   "active_stems": [
+    "harmony",
+    "bass",
+    "melody",
+    "drums"
+   ]
+  },
+  {
+   "mood": "lift",
+   "energy": 2,
+   "requested_start_s": 11.0,
+   "start_s": 11.0,
+   "snap_error_s": 0.0,
+   "on_beat": true,
+   "active_stems": [
+    "harmony",
+    "bass",
+    "melody",
+    "drums"
+   ]
+  }
+ ],
+ "stems": [
+  {
+   "name": "harmony",
+   "file": "stems/harmony.wav",
+   "gain": 0.2836464520973866,
+   "gain_db": -10.944,
+   "instrument": "Pizzicato Strings",
+   "gm_program": 45,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "bass",
+   "file": "stems/bass.wav",
+   "gain": 0.28364645209826245,
+   "gain_db": -10.944,
+   "instrument": "Tuba",
+   "gm_program": 58,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "melody",
+   "file": "stems/melody.wav",
+   "gain": 0.2836464520975846,
+   "gain_db": -10.944,
+   "instrument": "Xylophone",
+   "gm_program": 13,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  },
+  {
+   "name": "drums",
+   "file": "stems/drums.wav",
+   "gain": 0.28364645209756284,
+   "gain_db": -10.944,
+   "instrument": "drum kit (GM channel 10)",
+   "gm_program": null,
+   "produced_by": "MIDI part written by the composer, rendered on its own with FluidSynth + FluidR3_GM",
+   "stem_seed": 0
+  }
+ ],
+ "mix": {
+  "file": "mix.wav",
+  "formula": "mix = sum(gain_i * stem_i) over all stems, sample by sample",
+  "sample_rate": 48000,
+  "target_lufs": -16.0,
+  "true_peak_ceiling_dbtp": -1.0
+ },
+ "measured": {
+  "duration_s": 20.0,
+  "length_error_s": 0.0,
+  "stem_lengths_ok": true,
+  "lufs": -16.65,
+  "true_peak_dbtp": -1.05,
+  "stem_sum_residual_db": -127.7,
+  "bleed_estimate": {
+   "harmony": 0.0346,
+   "bass": 0.011,
+   "melody": 0.0346,
+   "drums": 0.0089
+  },
+  "click_score_at_sections": 0.919,
+  "click_score_at_loop_point": null
+ },
+ "ducking": null,
+ "warnings": [],
+ "timings_s": {
+  "plan_s": 0.001,
+  "compose_s": 0.001,
+  "render_s": 1.258,
+  "master_s": 3.341,
+  "total_s": 5.368
+ },
+ "cost": {
+  "usd": 0.0,
+  "compute_usd": 0.0,
+  "planner_usd": 0.0,
+  "model": "compute_cost_per_hour_usd x job time + planner call"
+ },
+ "rights": {
+  "output_licence": "Original composition generated for the customer; free for commercial use. No samples, loops or recordings of existing music are used.",
+  "components": [
+   {
+    "component": "Composition engine (this repository)",
+    "role": "writes all notes from seeded random motifs over generic chord progressions",
+    "licence": "candidate's own code",
+    "url": ""
+   },
+   {
+    "component": "FluidR3_GM soundfont",
+    "role": "instrument sounds",
+    "licence": "MIT",
+    "url": "https://github.com/FluidSynth/fluidsynth/wiki/SoundFont"
+   },
+   {
+    "component": "FluidSynth",
+    "role": "software synthesiser (dynamically linked library)",
+    "licence": "LGPL-2.1",
+    "url": "https://github.com/FluidSynth/fluidsynth/blob/master/LICENSE"
+   },
+   {
+    "component": "pretty_midi",
+    "role": "MIDI handling",
+    "licence": "MIT",
+    "url": "https://github.com/craffel/pretty-midi/blob/main/LICENSE.txt"
+   },
+   {
+    "component": "pyloudnorm",
+    "role": "ITU-R BS.1770 loudness meter",
+    "licence": "MIT",
+    "url": "https://github.com/csteinmetz1/pyloudnorm/blob/master/LICENSE"
+   },
+   {
+    "component": "FFmpeg (Debian package) with LAME",
+    "role": "MP3 encoding and narration decoding, run as a separate command-line program (not linked)",
+    "licence": "GPL-2.0+ build of FFmpeg; LAME is LGPL-2.0; neither licence applies to the audio it produces",
+    "url": "https://ffmpeg.org/legal.html"
+   }
+  ]
+ },
+ "files": {
+  "stems/harmony.wav": "jobs/96d7f0f2f68644b38957705aaed3fdc7/stems/harmony.wav",
+  "stems/bass.wav": "jobs/96d7f0f2f68644b38957705aaed3fdc7/stems/bass.wav",
+  "stems/melody.wav": "jobs/96d7f0f2f68644b38957705aaed3fdc7/stems/melody.wav",
+  "stems/drums.wav": "jobs/96d7f0f2f68644b38957705aaed3fdc7/stems/drums.wav",
+  "mix.wav": "jobs/96d7f0f2f68644b38957705aaed3fdc7/mix.wav",
+  "mix.mp3": "jobs/96d7f0f2f68644b38957705aaed3fdc7/mix.mp3",
+  "music_manifest.json": "jobs/96d7f0f2f68644b38957705aaed3fdc7/music_manifest.json",
+  "composition.mid": "jobs/96d7f0f2f68644b38957705aaed3fdc7/composition.mid"
+ }
+}
